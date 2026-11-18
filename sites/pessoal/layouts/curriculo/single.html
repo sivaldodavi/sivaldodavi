@@ -1,0 +1,64 @@
+{{ define "main" }}
+<article class="prose">
+  <header style="margin-bottom: 2rem;">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <section style="margin-top: 2rem;">
+    <h2>Formação</h2>
+    <dl style="margin: 1rem 0; padding-left: 1rem;">
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Graduação em Direito</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Faculdade Supremo Redentor (FACSUR) · 2026–presente</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Ensino médio e técnico em Agronegócio</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Fundação Bradesco, Unidade Pinheiro · 2022–2024</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section style="margin-top: 2rem;">
+    <h2>Cursos e qualificações</h2>
+    <dl style="margin: 1rem 0; padding-left: 1rem;">
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">LIBRAS · nível intermediário</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Fundação Bradesco · Formação Inicial Continuada (FIC)</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Inglês · nível básico</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Informática básica</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Pacote Office</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">Minicurso · A propaganda eleitoral e as novas regras para as eleições 2026</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Ordem dos Advogados do Brasil, Seccional do Maranhão · Escola Superior da Advocacia · 19 ago. 2026</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section style="margin-top: 2rem;">
+    <h2>Eventos acadêmicos</h2>
+    <dl style="margin: 1rem 0; padding-left: 1rem;">
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">V Jornada Jurídica da FACSUR</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas</dd>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <dt style="font-weight: 600; color: var(--text);">2º Fórum de Políticas Penais da Baixada Maranhense</dt>
+        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Pinheiro, MA · 10 set. 2026 · 10 horas</dd>
+      </div>
+    </dl>
+  </section>
+
+  {{/* Se tiver conteúdo adicional no markdown, renderiza abaixo */}}
+  {{ .Content }}
+</article>
+{{ end }}

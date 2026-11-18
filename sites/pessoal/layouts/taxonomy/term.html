@@ -1,0 +1,21 @@
+{{ partial "header.html" . -}}
+{{ partial "navbar.html" . -}}
+
+<main>
+    <section class="post-body">
+        <h1 class="page-title" style="text-align:center;">{{ .Title }}</h1>
+
+        <ul class="recent-posts">
+            {{ range .Pages.ByDate.Reverse }}
+            <li>
+                <a href="{{ .Permalink }}">{{ .Title }}</a>
+                {{ with .Params.date }}
+                <span class="recent-post-date">{{ . | time | dateFormat "2006-01-02" }}</span>
+                {{ end }}
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+</main>
+
+{{ partial "footer.html" . }}

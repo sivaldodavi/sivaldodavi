@@ -1,0 +1,15 @@
+{{ partial "header.html" . -}}
+{{ partial "navbar.html" . -}}
+
+<main>
+    <section class="post-body">
+        <h1 class="page-title">{{ .Title | title }}</h1>
+        <nav class="indice" style="margin-top:20px;">
+            {{ range .Data.Terms.Alphabetical }}
+            <a href="{{ .Page.RelPermalink }}">{{ .Term }} ({{ .Count }})</a>
+            {{ end }}
+        </nav>
+    </section>
+</main>
+
+{{ partial "footer.html" . }}

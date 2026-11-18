@@ -1,0 +1,34 @@
+<!--
+	class: class of figure
+	link: url of image
+	id: id of image
+	alt: alt text
+	caption: caption
+	mouse: text when moused over
+	width: fixed width (ex: 600px, 80%)
+	maxwidth: max width (ex: 800px)
+-->
+
+<figure {{ with .Get "class" }}class="{{.}}"{{ end -}}>
+	{{- with .Get "link"}}<a href="{{.}}">{{ end -}}
+		<img
+			src="{{ .Get "src" }}"
+			{{- with .Get "mouse" }} title="{{.}}"{{ end -}}
+			{{- with .Get "id" }} id="{{.}}"{{ end -}}
+			{{- with .Get "alt" }} alt="{{.}}"{{ end -}}
+			{{- if or (.Get "width") (.Get "maxwidth") }}
+			style="
+				{{- with .Get "width" }}width: {{.}};{{ end -}}
+				{{- with .Get "maxwidth" }}max-width: {{.}};{{ end -}}
+				height: auto;
+			"
+			{{- end -}}
+		>
+	{{- if .Get "link"}}</a>{{ end -}}
+
+	{{- with .Get "caption" -}}
+	<figcaption>
+		{{- . -}}
+	</figcaption>
+	{{- end -}}
+</figure>

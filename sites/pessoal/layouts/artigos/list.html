@@ -1,0 +1,280 @@
+{{ define "title" }}Artigos · {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<main class="artigos-page">
+  <header class="artigos-header">
+    <h1>{{ .Title }}</h1>
+    <p class="artigos-description">{{ .Description }}</p>
+  </header>
+
+  <!-- Filtro por Publicação (Substack) -->
+  <div class="artigos-filtro">
+    <label for="filtro-publicacao" class="filtro-label">Filtrar por publicação:</label>
+    <select id="filtro-publicacao" class="filtro-select" aria-label="Selecionar publicação">
+      <option value="todas">Todas as publicações</option>
+      <option value="cosmogelho">Cosmogelho</option>
+      <option value="redimindo-direito">Redimindo Direito</option>
+    </select>
+    <span id="contador-artigos" class="filtro-contador"></span>
+  </div>
+
+  {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
+  {{ $artigos = $artigos.ByDate.Reverse }}
+
+  <!-- Lista de Artigos -->
+  <div class="artigos-grid" id="artigos-grid">
+    {{ range $artigos }}
+    <article class="artigo-card" data-publicacao="{{ .Params.brand | default (path.Base .File.Dir) }}">
+      <header class="artigo-card-header">
+        <span class="artigo-brand badge-{{ .Params.brand | default (path.Base .File.Dir) | lower }}">
+          {{ if eq (.Params.brand | default (path.Base .File.Dir) | lower) "cosmogelho" }}Cosmogelho
+          {{ else if eq (.Params.brand | default (path.Base .File.Dir) | lower) "redimindo-direito" }}Redimindo Direito
+          {{ else }}{{ .Params.brand | default (path.Base .File.Dir) | humanize }}{{ end }}
+        </span>
+        <time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+      </header>
+      <h2 class="artigo-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ if .Params.excerpt }}
+      <p class="artigo-excerpt">{{ .Params.excerpt }}</p>
+      {{ end }}
+      <footer class="artigo-card-footer">
+        <a href="{{ .RelPermalink }}" class="btn btn-outline">Ler artigo</a>
+        {{ if .Params.substack_url }}
+        <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="btn btn-primary">Ler no Substack ↗</a>
+        {{ end }}
+      </footer>
+    </article>
+    {{ end }}
+  </div>
+
+  {{ if not $artigos }}
+  <p class="empty-state">Nenhum artigo encontrado.</p>
+  {{ end }}
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function() {
+  const select = document.getElementById('filtro-publicacao');
+  const cards = document.querySelectorAll('.artigo-card');
+  const contador = document.getElementById('contador-artigos');
+
+  function atualizarContador() {
+    const visiveis = document.querySelectorAll('.artigo-card:not(.hidden)').length;
+    const total = cards.length;
+    contador.textContent = `${visiveis} de ${total} artigos`;
+  }
+
+  function filtrar(publicacao) {
+    cards.forEach(card => {
+      const cardPub = card.dataset.publicacao;
+      if (publicacao === 'todas' || cardPub === publicacao) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    atualizarContador();
+  }
+
+  select.addEventListener('change', (e) => filtrar(e.target.value));
+
+  // Inicializar contador
+  atualizarContador();
+})();
+</script>
+<style>
+.artigos-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.artigos-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.artigos-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.artigos-description {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.artigos-filtro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.filtro-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.filtro-select {
+  flex: 1;
+  max-width: 300px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.filtro-contador {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.artigos-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.artigo-card {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.artigo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.artigo-card.hidden {
+  display: none;
+}
+
+.artigo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.artigo-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-cosmogelho {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-redimindo-direito {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.artigo-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.artigo-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.artigo-title a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.artigo-title a:hover {
+  color: var(--accent);
+}
+
+.artigo-excerpt {
+  color: var(--muted);
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.artigo-card-footer {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.btn-outline:hover {
+  background: var(--muted);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem;
+}
+
+@media (max-width: 600px) {
+  .artigos-filtro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filtro-select {
+    max-width: none;
+  }
+  .artigo-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+{{ end }}

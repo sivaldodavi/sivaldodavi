@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111213;
+      --surface: #17181a;
+      --text: #e7e7e4;
+      --muted: #8c8f96;
+      --faint: #5b5e65;
+      --line: #26282c;
+      --blue: #5aa9e6;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    }
+    .layout {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 88px 40px 72px 64px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 80px;
+      align-items: start;
+    }
+    .site-sidebar { position: sticky; top: 88px; }
+    .content { min-width: 0; max-width: 620px; }
+    .content section:first-child { margin-top: 0; }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: none;
+      border: 1px solid var(--line);
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin: 0 0 6px;
+    }
+    .home-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .home-link:hover h1 { color: var(--blue); }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2.6rem;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0;
+      transition: color .15s;
+    }
+    .bio {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 46ch;
+    }
+    .mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .ico {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .ic {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      flex: none;
+    }
+    .go { color: var(--faint); }
+    section { margin-top: 48px; }
+    h2 {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin: 0 0 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .row:hover .ic,
+    .row:hover .name { color: var(--blue); }
+    .name {
+      font-weight: 500;
+      font-size: 15.5px;
+      transition: color .15s;
+    }
+    .desc {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .group {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .group + .group { border-top: none; }
+    .group-head {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .sub {
+      list-style: none;
+      margin: 0 0 0 50px;
+      padding: 0;
+    }
+    .sub li + li { border-top: 1px dashed var(--line); }
+    .sub a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .sub a:hover { color: var(--blue); }
+    .sub small {
+      color: var(--faint);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .recentes {
+      margin: 4px 0 8px 50px;
+    }
+    .recentes .label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin: 0 0 6px;
+    }
+    .recentes a {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .recentes a:hover { color: var(--blue); }
+    .recentes time {
+      color: var(--faint);
+      font-size: 12px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 72px;
+      font-size: 12px;
+      color: var(--faint);
+      text-align: center;
+    }
+    .prose {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .prose h1, .prose h2, .prose h3 {
+      font-family: var(--serif);
+      color: var(--text);
+      border: none;
+      padding: 0;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .prose h1 { font-size: 2rem; }
+    .prose h2 { font-size: 1.5rem; }
+    .prose h3 { font-size: 1.25rem; }
+    .prose p { margin: 1rem 0; }
+    .prose a { color: var(--blue); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .prose code { background: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .prose pre { background: var(--surface); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--line); }
+    .prose pre code { background: none; padding: 0; }
+    .prose ul, .prose ol { margin: 1rem 0; padding-left: 1.5rem; }
+    .prose li { margin: 0.5rem 0; }
+    .prose blockquote { border-left: 3px solid var(--blue); padding-left: 1rem; margin: 1.5rem 0; color: var(--muted); font-style: italic; }
+    .prose hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+    /* Inactive link style */
+    .row.inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .row.inactive .name,
+    .row.inactive .desc { color: var(--faint); }
+    .row.inactive:hover .ic,
+    .row.inactive:hover .name { color: var(--faint); }
+    .row.inactive .go { display: none; }
+    .row.inactive::after {
+      content: "inativo";
+      font-size: 11px;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 480px) {
+      .layout { grid-template-columns: 1fr; gap: 0; padding: 56px 20px; }
+      .site-sidebar { position: static; margin-bottom: 40px; }
+      h1 { font-size: 2.1rem; }
+      .top { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .sub, .recentes { margin-left: 0; }
+      .recentes a { flex-direction: column; gap: 2px; }
+      .content { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main class="layout">
+  <header class="site-sidebar">
+    <div class="top">
+      <div>
+        <a class="home-link" href="/">
+          <p class="kicker">Site pessoal</p>
+          <h1>Sivaldo Davi</h1>
+        </a>
+      </div>
+    </div>
+    <p class="bio">Cristão, estudante de Direito e pesquisador em formação. Também faço coisas com tecnologia.</p>
+    <a class="mail" href="mailto:sivaldo@sivaldodavi.com.br">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      sivaldo@sivaldodavi.com.br
+    </a>
+
+    {{ if .IsHome }}
+    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line);">
+      <div style="display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start;">
+        <span class="ic">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-weight: 500; font-size: 15.5px;">PIX</div>
+          <div style="font-size: 13.5px; color: var(--muted);">Sivaldo Davi Pereira · Nubank</div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem;">
+            <code id="pix-key-header" style="flex: 1; min-width: 180px; background: var(--surface); padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; font-family: var(--sans); font-size: 0.9rem; color: var(--text); text-align: center; user-select: all;">pix@sivaldodavi.com.br</code>
+            <button
+              id="pix-toggle-header"
+              onclick="togglePixDetailsHeader()"
+              style="padding: 0.5rem 1rem; background: var(--blue); color: var(--bg); border: none; border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.85rem; cursor: pointer; white-space: nowrap;"
+              onmouseover="this.style.opacity='0.9'"
+              onmouseout="this.style.opacity='1'"
+              aria-label="Mostrar QR code e copiar PIX">
+              Mostrar QR code
+            </button>
+          </div>
+          <div id="pix-details-header" style="display: none; margin-top: 0.75rem;">
+            <div id="pix-qrcode-header" style="width: 160px; height: 160px; margin: 0 auto;"></div>
+            <button
+              onclick="copyPixKeyHeader()"
+              style="display: block; width: 100%; max-width: 280px; margin: 0.75rem auto 0; padding: 0.6rem 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.9rem; cursor: pointer;"
+              onmouseover="this.style.borderColor='var(--blue)'"
+              onmouseout="this.style.borderColor='var(--line)'"
+              aria-label="Copiar chave PIX">
+              Copiar chave PIX
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);">
+        <span class="ic">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-weight: 500; font-size: 15.5px;">WhatsApp</div>
+          <div style="margin-top: 0.5rem;">
+            <a href="https://wa.me/5598981417363" target="_blank" rel="noopener" style="display: inline-block; padding: 0.5rem 1rem; background: var(--blue); color: var(--bg); border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.9rem; text-decoration: none; white-space: nowrap;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+      script.onload = function() {
+        new QRCode(document.getElementById('pix-qrcode-header'), {
+          text: 'pix@sivaldodavi.com.br',
+          width: 160,
+          height: 160,
+          colorDark: '#e7e7e4',
+          colorLight: '#17181a',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      };
+      document.head.appendChild(script);
+    })();
+
+    function togglePixDetailsHeader() {
+      var details = document.getElementById('pix-details-header');
+      var btn = document.getElementById('pix-toggle-header');
+      if (details.style.display === 'none') {
+        details.style.display = 'block';
+        btn.textContent = 'Ocultar QR code';
+      } else {
+        details.style.display = 'none';
+        btn.textContent = 'Mostrar QR code';
+      }
+    }
+
+    function copyPixKeyHeader() {
+      var key = document.getElementById('pix-key-header').textContent;
+      navigator.clipboard.writeText(key).then(function() {
+        var btn = event.target;
+        var original = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.style.background = '#22c55e';
+        btn.style.borderColor = '#22c55e';
+        btn.style.color = 'var(--bg)';
+        setTimeout(function() {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 2000);
+      }).catch(function() {
+        var textarea = document.createElement('textarea');
+        textarea.value = key;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        var btn = event.target;
+        var original = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.style.background = '#22c55e';
+        btn.style.borderColor = '#22c55e';
+        btn.style.color = 'var(--bg)';
+        setTimeout(function() {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+    </script>
+    {{ end }}
+  </header>
+  <div class="content">
+    {{ block "main" . }}{{ end }}
+  </div>
+</main>
+<footer>© {{ now.Year }} Sivaldo Davi</footer>
+</body>
+</html>

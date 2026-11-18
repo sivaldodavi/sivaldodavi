@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="page-text">
+  <div class="text-meta">
+    <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a><span class="dot"></span>
+    <span>{{ .Title }}</span>
+  </div>
+  <h1 class="text-title">{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+</section>
+{{ end }}

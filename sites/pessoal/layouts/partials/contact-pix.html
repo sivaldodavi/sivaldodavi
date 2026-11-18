@@ -1,0 +1,79 @@
+{{ $pixKey := "pix@sivaldodavi.com.br" }}
+{{ $pixName := "Sivaldo Davi Pereira" }}
+{{ $pixBank := "Nubank" }}
+
+<section style="margin-top: 2rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;">
+  <h2 style="margin-top: 0; font-size: 1.25rem; color: var(--text);">PIX</h2>
+
+  <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+    <!-- QR Code -->
+    <div id="pix-qrcode" style="width: 200px; height: 200px;"></div>
+
+    <!-- PIX Key with copy button -->
+    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; justify-content: center; width: 100%;">
+      <code id="pix-key" style="flex: 1; min-width: 200px; background: var(--bg); padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 6px; font-family: var(--sans); font-size: 1rem; color: var(--text); text-align: center; user-select: all;">{{ $pixKey }}</code>
+      <button
+        onclick="copyPixKey()"
+        style="padding: 0.75rem 1.25rem; background: var(--blue); color: var(--bg); border: none; border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.9rem; cursor: pointer; white-space: nowrap;"
+        onmouseover="this.style.opacity='0.9'"
+        onmouseout="this.style.opacity='1'"
+        aria-label="Copiar chave PIX">
+        Copiar
+      </button>
+    </div>
+
+    <!-- Info -->
+    <p style="margin: 0; font-size: 0.9rem; color: var(--muted); text-align: center;">
+      <strong>{{ $pixName }}</strong> · {{ $pixBank }}
+    </p>
+  </div>
+</section>
+
+<script>
+// Simple QR code generation using QRCode.js (loaded from CDN)
+(function() {
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+  script.onload = function() {
+    new QRCode(document.getElementById('pix-qrcode'), {
+      text: '{{ $pixKey }}',
+      width: 200,
+      height: 200,
+      colorDark: '#e7e7e4',
+      colorLight: '#17181a',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  };
+  document.head.appendChild(script);
+})();
+
+function copyPixKey() {
+  var key = document.getElementById('pix-key').textContent;
+  navigator.clipboard.writeText(key).then(function() {
+    var btn = event.target;
+    var original = btn.textContent;
+    btn.textContent = 'Copiado!';
+    btn.style.background = '#22c55e';
+    setTimeout(function() {
+      btn.textContent = original;
+      btn.style.background = '';
+    }, 2000);
+  }).catch(function() {
+    // Fallback for older browsers
+    var textarea = document.createElement('textarea');
+    textarea.value = key;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    var btn = event.target;
+    var original = btn.textContent;
+    btn.textContent = 'Copiado!';
+    btn.style.background = '#22c55e';
+    setTimeout(function() {
+      btn.textContent = original;
+      btn.style.background = '';
+    }, 2000);
+  });
+}
+</script>

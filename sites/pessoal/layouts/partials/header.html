@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>{{ if not .IsHome }}{{ .Title | title }} | {{ end }}{{ .Site.Title }}</title>
+        {{ $style := resources.Get "index.css" | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+        <link rel="icon" type="image/webp" href="/p/pic.webp">
+
+        {{ if or .Params.noindex (eq .Kind "404") }}
+        <meta name="robots" content="noindex, nofollow">
+        {{ else }}
+        <meta name="robots" content="index, follow">
+        {{ end }}
+
+        {{ $desc := "Site pessoal de Sivaldo Davi: fé cristã, Direito, pesquisa e tecnologia." }}
+        {{ with .Params.descricao }}{{ $desc = . }}{{ end }}
+        {{ if and (not .Params.descricao) (not .IsHome) }}
+            {{ with .Summary }}{{ $desc = . | plainify | truncate 160 }}{{ end }}
+        {{ end }}
+        <meta name="description" content="{{ $desc }}">
+        <meta name="author" content="Sivaldo Davi">
+
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ if not .IsHome }}{{ .Title | title }} | {{ end }}{{ .Site.Title }}">
+        <meta property="og:description" content="{{ $desc }}">
+        <meta property="og:image" content="{{ if .Params.capa }}{{ .Params.capa | absURL }}{{ else }}{{ "/p/pic.webp" | absURL }}{{ end }}">
+        <meta property="og:url" content="{{ .Permalink }}">
+        <meta name="twitter:card" content="summary">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8">
+    </head>
+    <body{{ if .IsHome }} class="hub-body"{{ end }}>
