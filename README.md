@@ -1,33 +1,47 @@
-# Sivaldo Davi
-
-**Direito digital · software livre · soberania digital**
-
-Olá! Este é meu espaço no GitHub. Aqui reúno projetos, estudos e ferramentas que fazem
-parte dos meus interesses por tecnologia, pesquisa e autonomia digital.
-
-No [meu site pessoal](https://sivaldodavi.com.br/) compartilho um pouco da minha trajetória,
-do meu ambiente de trabalho e das referências que considero úteis.
-
-## Interesses
-
-- Direito digital, pesquisa e produção acadêmica
-- Software livre, filosofia Unix e minimalismo
-- Linux, ferramentas de terminal e soberania digital
-- Escrita e documentos com Typst
-
-## Meus espaços
-
-- [Estudos de Direito](https://dir.sivaldodavi.com.br/) — materiais, anotações e projetos jurídicos
-- [Assistente Acadêmico](https://trab.sivaldodavi.com.br/) — planejamento de trabalhos acadêmicos
-- [Site pessoal](https://sivaldodavi.com.br/) — hardware, software e referências
-
-## Publicações e pesquisa
-
-- [Redimindo Direito](https://redimindodireito.substack.com/)
-- [Direito Digital](https://direitodigital.substack.com/)
-- [ORCID](https://orcid.org/0009-0003-4277-6202)
-- [Currículo Lattes](https://lattes.cnpq.br/0213004367898500)
+<div align="center">
+  <h1>Sivaldo Davi</h1>
+  <p><strong>Direito · tecnologia · software livre · conhecimento</strong></p>
+  <p>
+    <a href="https://sivaldodavi.com.br/">Site pessoal</a> ·
+    <a href="https://dir.sivaldodavi.com.br/">Estudos de Direito</a> ·
+    <a href="https://orcid.org/0009-0003-4277-6202">ORCID</a> ·
+    <a href="https://lattes.cnpq.br/0213004367898500">Currículo Lattes</a>
+  </p>
+</div>
 
 ---
 
-Mais informações e outros links estão em [sivaldodavi.com.br](https://sivaldodavi.com.br/).
+## Sobre
+
+Gosto de explorar os encontros entre **direito, tecnologia e vida cotidiana**. Estudo,
+escrevo e construo projetos que vão de ferramentas para pesquisa e produção acadêmica a
+pequenos utilitários para Linux e para a vida em comunidade.
+
+Valorizo software livre, simplicidade, a filosofia Unix e ferramentas que dão mais
+autonomia a quem as usa. Também me interessam o direito digital, a pesquisa jurídica e
+formas cuidadosas de produzir e compartilhar conhecimento.
+
+## Projetos
+
+| Repositório | O que você encontra |
+| --- | --- |
+| [assistente](https://github.com/sivaldodavi/assistente) | Aplicação para planejar e acompanhar trabalhos acadêmicos. |
+| [culto](https://github.com/sivaldodavi/culto) | TUI em Go para organizar a liturgia, consultar a Bíblia e projetar slides. |
+| [sent](https://github.com/sivaldodavi/sent) | Personalização minimalista do `sent`, com navegação direta entre slides. |
+| [typst](https://github.com/sivaldodavi/typst) | Modelos e ferramentas ABNT para documentos acadêmicos com Quarto e Typst. |
+| [boletim](https://github.com/sivaldodavi/boletim) | Diagramação de boletins informativos com Typst. |
+
+## Temas que acompanho
+
+- Direito digital, pesquisa e produção acadêmica
+- Linux, software livre, ferramentas de terminal e cultura Unix
+- Tipografia, documentos e automação com Typst
+- Tecnologia aplicada a projetos comunitários
+
+## Escrita e pesquisa
+
+- [Redimindo Direito](https://redimindodireito.substack.com/)
+- [Direito Digital](https://direitodigital.substack.com/)
+- [Cosmogelho](https://cosmogelho.substack.com/)
+
+Mais sobre meus espaços, referências e atividades em [sivaldodavi.com.br](https://sivaldodavi.com.br/).
