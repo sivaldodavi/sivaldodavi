@@ -18,7 +18,6 @@ Utilizo o **[Omarchy](https://omarchy.org/)** como ambiente desktop no Linux. Pr
 
 ## Serviços neste servidor
 
-- **[Assistente Acadêmico](https://trab.sivaldodavi.com.br/)** — planejamento e desenvolvimento de trabalhos acadêmicos.
 - **[Anki](https://anki.sivaldodavi.com.br/)** — estudo e revisão por flashcards.
 - **[Arquivos](https://files.sivaldodavi.com.br/)** — armazenamento e compartilhamento de arquivos.
 - **[PDF Ding](https://pdf.sivaldodavi.com.br/)** — acervo de PDFs e anotações.
