@@ -13,7 +13,6 @@
     <select id="filtro-publicacao" class="filtro-select" aria-label="Selecionar publicação">
       <option value="todas">Todas as publicações</option>
       <option value="cosmogelho">Cosmogelho</option>
-      <option value="redimindo-direito">Redimindo Direito</option>
     </select>
     <span id="contador-artigos" class="filtro-contador"></span>
   </div>
@@ -28,7 +27,6 @@
       <header class="artigo-card-header">
         <span class="artigo-brand badge-{{ .Params.brand | default (path.Base .File.Dir) | lower }}">
           {{ if eq (.Params.brand | default (path.Base .File.Dir) | lower) "cosmogelho" }}Cosmogelho
-          {{ else if eq (.Params.brand | default (path.Base .File.Dir) | lower) "redimindo-direito" }}Redimindo Direito
           {{ else }}{{ .Params.brand | default (path.Base .File.Dir) | humanize }}{{ end }}
         </span>
         <time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
@@ -186,10 +184,7 @@
   color: #92400e;
 }
 
-.badge-redimindo-direito {
-  background: #dbeafe;
-  color: #1e40af;
-}
+
 
 .artigo-date {
   font-size: 0.85rem;

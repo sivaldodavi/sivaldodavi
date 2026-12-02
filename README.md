@@ -40,8 +40,7 @@ cuidadoso da tecnologia.
 
 ## Para continuar a conversa
 
-- **Leituras:** [Redimindo Direito](https://redimindodireito.substack.com/) ·
-  [Direito Digital](https://direitodigital.substack.com/) ·
+- **Leituras:** [Direito Digital](https://direitodigital.substack.com/) ·
   [Cosmogelho](https://cosmogelho.substack.com/)
 - **Mais sobre mim:** [sivaldodavi.com.br](https://sivaldodavi.com.br/)
 
