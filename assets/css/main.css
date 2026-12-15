@@ -102,8 +102,8 @@ h1 {
 }
 
 .bio-role {
-  font-size: 13.5px;
-  color: var(--faint);
+  font-size: 14px;
+  color: var(--text);
   margin: 0 0 16px;
   line-height: 1.55;
 }
@@ -318,6 +318,10 @@ h2 {
   border-color: rgba(90, 169, 230, 0.35);
 }
 .row:hover .name { color: var(--blue); }
+.row-static { grid-template-columns: 36px 1fr; }
+.row-static:hover { background: transparent; }
+.row-static:hover .ic { color: var(--muted); border-color: var(--line); }
+.row-static:hover .name { color: var(--text); }
 
 .name {
   font-weight: 500;

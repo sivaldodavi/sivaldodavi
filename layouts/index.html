@@ -61,6 +61,36 @@
   </a>
 </section>
 
+<section>
+  <h2>Atuação comunitária</h2>
+  <div class="row row-static">
+    <span class="ic">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+    </span>
+    <span>
+      <span class="name">UMP de Pinheiro</span>
+      <span class="desc">Presidente · União de Mocidade Presbiteriana</span>
+    </span>
+  </div>
+  <div class="row row-static">
+    <span class="ic">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v18"/>
+        <path d="M7 9h10"/>
+      </svg>
+    </span>
+    <span>
+      <span class="name">Federação da UMP do Centro-Oeste do Maranhão</span>
+      <span class="desc">2º Secretário</span>
+    </span>
+  </div>
+</section>
+
 {{ $recentes := first 4 (where .Site.RegularPages "Section" "artigos").ByDate.Reverse }}
 {{ if $recentes }}
 <section>
