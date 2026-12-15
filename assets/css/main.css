@@ -1071,3 +1071,57 @@ h1 { font-size: 2rem; }
   .top { gap: 14px; }
   .recent-home-item a { flex-direction: column; gap: 4px; }
 }
+
+/* Status de hoje */
+.status-sub {
+  color: var(--faint);
+  font-size: 12.5px;
+  margin: 0 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 6px;
+  margin: 0 -6px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+.status-item:hover { background: rgba(255, 255, 255, 0.02); }
+.status-activity {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 0;
+}
+.status-activity a { color: var(--text); text-decoration: none; }
+.status-activity a:hover { color: var(--blue); text-decoration: underline; }
+.status-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.status-platform { color: var(--muted); }
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.status-ok { background: rgba(52, 211, 153, 0.14); color: var(--green); }
+.status-pending { background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+.status-info { background: var(--blue-soft); color: var(--blue); }
