@@ -13,6 +13,8 @@
     <select id="filtro-publicacao" class="filtro-select" aria-label="Selecionar publicação">
       <option value="todas">Todas as publicações</option>
       <option value="cosmogelho">Cosmogelho</option>
+      <option value="saopoesia">São Poesia</option>
+      <option value="direitodigital">Direito Digital</option>
     </select>
     <span id="contador-artigos" class="filtro-contador"></span>
   </div>
@@ -25,18 +27,20 @@
     {{ range $artigos }}
     <article class="artigo-card" data-publicacao="{{ .Params.brand | default (path.Base .File.Dir) }}">
       <header class="artigo-card-header">
-        <span class="artigo-brand badge-{{ .Params.brand | default (path.Base .File.Dir) | lower }}">
-          {{ if eq (.Params.brand | default (path.Base .File.Dir) | lower) "cosmogelho" }}Cosmogelho
-          {{ else }}{{ .Params.brand | default (path.Base .File.Dir) | humanize }}{{ end }}
+        {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+        <span class="artigo-brand badge-{{ $brand }}">
+          {{ if eq $brand "cosmogelho" }}Cosmogelho
+          {{ else if eq $brand "saopoesia" }}São Poesia
+          {{ else if eq $brand "direitodigital" }}Direito Digital
+          {{ else }}{{ $brand | humanize }}{{ end }}
         </span>
         <time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
       </header>
-      <h2 class="artigo-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <h2 class="artigo-title"><a href="{{ .Params.substack_url }}" target="_blank" rel="noopener">{{ .Title }}</a></h2>
       {{ if .Params.excerpt }}
       <p class="artigo-excerpt">{{ .Params.excerpt }}</p>
       {{ end }}
       <footer class="artigo-card-footer">
-        <a href="{{ .RelPermalink }}" class="btn btn-outline">Ler artigo</a>
         {{ if .Params.substack_url }}
         <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="btn btn-primary">Ler no Substack ↗</a>
         {{ end }}
@@ -182,6 +186,16 @@
 .badge-cosmogelho {
   background: #fef3c7;
   color: #92400e;
+}
+
+.badge-saopoesia {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.badge-direitodigital {
+  background: #dbeafe;
+  color: #1e40af;
 }
 
 
