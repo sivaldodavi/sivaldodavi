@@ -18,13 +18,10 @@ Utilizo o **[Omarchy](https://omarchy.org/)** como ambiente desktop no Linux. Pr
 
 ## Serviços neste servidor
 
-- **[Anki](https://anki.sivaldodavi.com.br/)** — estudo e revisão por flashcards.
 - **[Arquivos](https://files.sivaldodavi.com.br/)** — armazenamento e compartilhamento de arquivos.
-- **[PDF Ding](https://pdf.sivaldodavi.com.br/)** — acervo de PDFs e anotações.
-- **[PhotoView](https://photo.sivaldodavi.com.br/)** — biblioteca e visualização de fotos.
-- **[Excalidraw](https://draw.sivaldodavi.com.br/)** — quadros e desenhos colaborativos.
 - **[Vaultwarden](https://pass.sivaldodavi.com.br/)** — gerenciador de senhas.
 - **[Repositórios Git](https://git.sivaldodavi.com.br/)** — navegação pelos repositórios públicos.
 - **[Radicale](https://cal.sivaldodavi.com.br/)** — calendário, contatos e agenda.
-- **[Miniflux](https://rss.sivaldodavi.com.br/)** — leitor de feeds RSS.
 - **[4get](https://search.sivaldodavi.com.br/)** — pesquisa privada na internet.
+- **[Vikunja](https://group.sivaldodavi.com.br/)** — gerenciador de tarefas e projetos.
+- **[PocketBase](https://data.sivaldodavi.com.br/)** — banco de dados e backend.
