@@ -9,6 +9,37 @@
     {{ end }}
   </header>
 
+  {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
+  {{ $artigos = $artigos.ByDate.Reverse }}
+
+  {{ $destaqueDD := first 1 (where $artigos "Params.brand" "direitodigital") }}
+  {{ $destaqueCG := first 1 (where $artigos "Params.brand" "cosmogelho") }}
+  {{ $destaqueSP := first 1 (where $artigos "Params.brand" "saopoesia") }}
+  {{ $destaques := slice }}
+  {{ range $destaqueDD }}{{ $destaques = $destaques | append . }}{{ end }}
+  {{ range $destaqueCG }}{{ $destaques = $destaques | append . }}{{ end }}
+  {{ range $destaqueSP }}{{ $destaques = $destaques | append . }}{{ end }}
+
+  {{ if $destaques }}
+  <div class="starter-box">
+    <p class="starter-label">Comece por aqui · um texto de cada publicação</p>
+    <div class="starter-grid">
+      {{ range $destaques }}
+      {{ $brand := .Params.brand | lower }}
+      <a class="starter-item" href="{{ .RelPermalink }}">
+        <span class="artigo-brand badge-{{ $brand }}">
+          {{ if eq $brand "cosmogelho" }}Cosmogelho
+          {{ else if eq $brand "saopoesia" }}São Poesia
+          {{ else if eq $brand "direitodigital" }}Direito Digital
+          {{ else }}{{ $brand | humanize }}{{ end }}
+        </span>
+        <span class="starter-title">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+
   <div class="artigos-tools" role="region" aria-label="Busca e filtro de publicações">
     <input
       type="search"
@@ -27,9 +58,6 @@
       <span id="contador-artigos" class="filtro-contador"></span>
     </div>
   </div>
-
-  {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
-  {{ $artigos = $artigos.ByDate.Reverse }}
 
   <div class="artigos-grid" id="artigos-grid">
     {{ range $artigos }}

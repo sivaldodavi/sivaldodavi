@@ -10,6 +10,14 @@ lideranca:
   - titulo: "Segundo-Secretário da Federação da UMP do Centro-Oeste do Maranhão"
     detalhe: "Federação de Mocidade Presbiteriana · Centro-Oeste do Maranhão"
 
+producao:
+  - titulo: "Humanização no fim da vida: o conflito entre o direito à vida e a autonomia da vontade à luz da dignidade humana"
+    tipo: "Comunicação oral · Direito"
+    autores: "Ítalo Gustavo Pinheiro Diniz; Sivaldo Davi Pereira"
+    orientacao: "Kariny Lopes Fonseca"
+    evento: "IV Simpósio Multidisciplinar da FACSUR · 3 dez. 2026"
+    documento: "/certificados/iv-simposio-facsur-aprovados.pdf"
+
 cursos:
   - titulo: "LIBRAS · nível intermediário"
     detalhe: "Fundação Bradesco · Formação Inicial Continuada (FIC)"
@@ -24,6 +32,9 @@ cursos:
     certificado: "/certificados/propaganda-eleitoral-2026-oab-ma.pdf"
 
 eventos:
+  - titulo: "IV Simpósio Multidisciplinar da FACSUR"
+    detalhe: "Faculdade Supremo Redentor · 3–4 dez. 2026 · Apresentação em 3 dez. 2026"
+    certificado: "/certificados/iv-simposio-facsur-aprovados.pdf"
   - titulo: "V Jornada Jurídica da FACSUR"
     detalhe: "Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas"
     certificado: "/certificados/v-jornada-juridica-facsur.pdf"

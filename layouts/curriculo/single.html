@@ -35,6 +35,24 @@
   </section>
   {{ end }}
 
+  {{ with $cv.producao }}
+  <section class="cv-section">
+    <h2>Produção acadêmica</h2>
+    <dl class="cv-list">
+      {{ range . }}
+      <div>
+        <dt>{{ .titulo }}</dt>
+        <dd>{{ .tipo }} · {{ .evento }}</dd>
+        <dd>Autores: {{ .autores }} · Orientação: {{ .orientacao }}</dd>
+        {{ with .documento }}
+        <dd><a class="cv-cert" href="{{ . }}" target="_blank" rel="noopener">Lista de trabalhos aprovados (PDF) ↗</a></dd>
+        {{ end }}
+      </div>
+      {{ end }}
+    </dl>
+  </section>
+  {{ end }}
+
   {{ with $cv.cursos }}
   <section class="cv-section">
     <h2>Cursos e qualificações</h2>
