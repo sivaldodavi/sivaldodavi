@@ -3,47 +3,48 @@
   <desc id="desc">Direito, tecnologia, pesquisa e autonomia digital.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#121212"/>
-      <stop offset="1" stop-color="#191f21"/>
+      <stop offset="0" stop-color="#111213"/>
+      <stop offset="0.6" stop-color="#14171b"/>
+      <stop offset="1" stop-color="#171c22"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8bc2cd"/>
-      <stop offset="1" stop-color="#599cab"/>
+      <stop offset="0" stop-color="#7cc0f0"/>
+      <stop offset="1" stop-color="#5aa9e6"/>
     </linearGradient>
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36" fill="none" stroke="#eeeeee" stroke-opacity=".045" stroke-width="1"/>
+      <path d="M36 0H0V36" fill="none" stroke="#e7e7e4" stroke-opacity=".04" stroke-width="1"/>
     </pattern>
     <radialGradient id="glow">
-      <stop offset="0" stop-color="#599cab" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#599cab" stop-opacity="0"/>
+      <stop offset="0" stop-color="#5aa9e6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#5aa9e6" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect width="1280" height="360" fill="url(#background)"/>
-  <rect width="1280" height="360" fill="url(#grid)"/>
-  <circle cx="1060" cy="170" r="290" fill="url(#glow)"/>
+  <rect width="1280" height="360" rx="12" fill="url(#background)"/>
+  <rect width="1280" height="360" rx="12" fill="url(#grid)"/>
+  <circle cx="1060" cy="175" r="300" fill="url(#glow)"/>
 
-  <path d="M880 0v360M916 0v360M952 0v360" stroke="#eeeeee" stroke-opacity=".055"/>
-  <path d="M880 276h400" stroke="url(#accent)" stroke-opacity=".6"/>
+  <path d="M880 0v360M916 0v360M952 0v360" stroke="#e7e7e4" stroke-opacity=".05"/>
+  <path d="M880 278h400" stroke="url(#accent)" stroke-opacity=".55" stroke-width="1.5"/>
   <rect x="76" y="72" width="4" height="216" rx="2" fill="url(#accent)"/>
 
-  <text x="112" y="118" fill="#8bc2cd" font-family="Arial, sans-serif" font-size="16" letter-spacing="5">
-    DIREITO · TECNOLOGIA · IDEIAS
+  <text x="112" y="116" fill="#5aa9e6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="5">
+    DIREITO · TECNOLOGIA · PESQUISA
   </text>
-  <text x="108" y="202" fill="#eeeeee" font-family="Georgia, serif" font-size="68">
+  <text x="108" y="200" fill="#e7e7e4" font-family="Georgia, 'Times New Roman', serif" font-size="68">
     Sivaldo Davi
   </text>
-  <text x="112" y="248" fill="#aaaaaa" font-family="Arial, sans-serif" font-size="19" letter-spacing=".5">
-    Pesquisa, software livre e autonomia digital
+  <text x="112" y="246" fill="#93969d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" letter-spacing=".3">
+    Software livre, tecnologia cívica e autonomia digital
   </text>
-  <text x="112" y="307" fill="#777777" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">
+  <text x="112" y="305" fill="#676b73" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.5">
     APRENDER · CONSTRUIR · COMPARTILHAR
   </text>
 
-  <text x="1080" y="227" fill="none" stroke="#8bc2cd" stroke-opacity=".28"
-        font-family="Georgia, serif" font-size="156" text-anchor="middle">
+  <text x="1080" y="227" fill="none" stroke="#5aa9e6" stroke-opacity=".24" stroke-width="1.5"
+        font-family="Georgia, 'Times New Roman', serif" font-size="154" text-anchor="middle">
     SD
   </text>
-  <circle cx="1184" cy="70" r="4" fill="#8bc2cd"/>
-  <circle cx="1204" cy="70" r="4" fill="#599cab" fill-opacity=".6"/>
+  <circle cx="1184" cy="70" r="4.5" fill="#7cc0f0"/>
+  <circle cx="1204" cy="70" r="4.5" fill="#5aa9e6" fill-opacity=".55"/>
 </svg>

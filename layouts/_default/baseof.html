@@ -3,7 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}{{ end }}</title>
+  <link rel="icon" type="image/webp" href="/p/pic.webp">
+
+  {{ if or .Params.noindex (eq .Kind "404") }}
+  <meta name="robots" content="noindex, nofollow">
+  {{ else }}
+  <meta name="robots" content="index, follow">
+  {{ end }}
+
+  {{ $desc := "Cristão, estudante de Direito e pesquisador em formação. Também faço coisas com tecnologia." }}
+  {{ with .Params.descricao }}{{ $desc = . }}{{ end }}
+  {{ with .Params.description }}{{ $desc = . }}{{ end }}
+  {{ with .Params.excerpt }}{{ $desc = . }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="Sivaldo Davi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:image" content="{{ "/p/pic.webp" | absURL }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,11 +32,14 @@
     :root {
       --bg: #111213;
       --surface: #17181a;
+      --surface-hover: #1e2023;
       --text: #e7e7e4;
-      --muted: #8c8f96;
-      --faint: #5b5e65;
+      --muted: #93969d;
+      --faint: #676b73;
       --line: #26282c;
       --blue: #5aa9e6;
+      --blue-soft: rgba(90, 169, 230, 0.12);
+      --green: #34d399;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       color-scheme: dark;
@@ -31,31 +55,39 @@
       line-height: 1.6;
       padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
     }
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
     .layout {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 88px 40px 72px 64px;
+      padding: 80px 40px 72px 56px;
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 80px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 72px;
       align-items: start;
     }
-    .site-sidebar { position: sticky; top: 88px; }
-    .content { min-width: 0; max-width: 620px; }
+    .site-sidebar { position: sticky; top: 80px; }
+    .content { min-width: 0; max-width: 640px; }
     .content section:first-child { margin-top: 0; }
     .top {
       display: flex;
       align-items: center;
-      gap: 20px;
-      margin-bottom: 40px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
     .avatar {
-      width: 76px;
-      height: 76px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       object-fit: cover;
       flex: none;
       border: 1px solid var(--line);
+      background: var(--surface);
     }
     .kicker {
       font-size: 11px;
@@ -73,17 +105,18 @@
     h1 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 2.6rem;
+      font-size: 2.35rem;
       line-height: 1.05;
       letter-spacing: -0.01em;
       margin: 0;
-      transition: color .15s;
+      transition: color 0.15s ease;
     }
     .bio {
-      font-size: 17px;
+      font-size: 15.5px;
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       max-width: 46ch;
+      line-height: 1.65;
     }
     .mail {
       display: inline-flex;
@@ -114,8 +147,132 @@
       border: 1px solid var(--line);
       color: var(--muted);
       flex: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .go { color: var(--faint); }
+    .go {
+      color: var(--faint);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .row:hover .go {
+      color: var(--blue);
+      transform: translate(2px, -2px);
+    }
+
+    /* Sidebar nav on internal pages */
+    .side-nav {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+    .side-nav a:hover,
+    .side-nav a[aria-current="page"] {
+      color: var(--blue);
+    }
+
+    /* Sidebar contact/PIX widgets */
+    .side-widgets {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .side-widget {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .side-widget + .side-widget {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .side-widget-title { font-weight: 500; font-size: 15px; }
+    .side-widget-sub { font-size: 13px; color: var(--muted); }
+    .pix-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pix-code {
+      flex: 1;
+      min-width: 165px;
+      background: var(--surface);
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text);
+      text-align: center;
+      user-select: all;
+    }
+    .pix-details {
+      display: none;
+      margin-top: 12px;
+    }
+    .pix-details.is-open { display: block; }
+    .pix-qr {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .btn-accent,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-accent {
+      background: var(--blue);
+      color: var(--bg);
+      border: none;
+    }
+    .btn-accent:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--blue); background: var(--surface-hover); }
+    .btn-copy-full {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-copied {
+      background: var(--green) !important;
+      border-color: var(--green) !important;
+      color: var(--bg) !important;
+    }
+
     section { margin-top: 48px; }
     h2 {
       font-size: 11px;
@@ -132,17 +289,24 @@
       grid-template-columns: 36px 1fr auto;
       align-items: center;
       gap: 14px;
-      padding: 16px 0;
+      padding: 15px 6px;
+      margin: 0 -6px;
+      border-radius: 8px;
       border-bottom: 1px solid var(--line);
       color: var(--text);
       text-decoration: none;
+      transition: background 0.15s ease;
     }
-    .row:hover .ic,
+    .row:hover { background: rgba(255, 255, 255, 0.02); }
+    .row:hover .ic {
+      color: var(--blue);
+      border-color: rgba(90, 169, 230, 0.35);
+    }
     .row:hover .name { color: var(--blue); }
     .name {
       font-weight: 500;
       font-size: 15.5px;
-      transition: color .15s;
+      transition: color 0.15s ease;
     }
     .desc {
       display: block;
@@ -154,7 +318,6 @@
       border-bottom: 1px solid var(--line);
       padding: 16px 0;
     }
-    .group + .group { border-top: none; }
     .group-head {
       display: grid;
       grid-template-columns: 36px 1fr;
@@ -177,6 +340,7 @@
       color: var(--text);
       text-decoration: none;
       font-size: 14.5px;
+      transition: color 0.15s ease;
     }
     .sub a:hover { color: var(--blue); }
     .sub small {
@@ -184,41 +348,27 @@
       font-size: 12px;
       white-space: nowrap;
     }
-    .recentes {
-      margin: 4px 0 8px 50px;
-    }
-    .recentes .label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    footer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 40px 56px 56px;
+      font-size: 12.5px;
       color: var(--faint);
-      margin: 0 0 6px;
-    }
-    .recentes a {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      padding: 6px 0;
-      color: var(--text);
+      border-top: 1px solid var(--line);
+    }
+    footer a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 14.5px;
     }
-    .recentes a:hover { color: var(--blue); }
-    .recentes time {
-      color: var(--faint);
-      font-size: 12px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    footer {
-      margin-top: 72px;
-      font-size: 12px;
-      color: var(--faint);
-      text-align: center;
-    }
+    footer a:hover { color: var(--blue); }
+
     .prose {
       font-family: var(--sans);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       line-height: 1.75;
       color: var(--text);
     }
@@ -228,49 +378,55 @@
       border: none;
       padding: 0;
       margin-top: 2rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
+      text-transform: none;
+      letter-spacing: normal;
     }
-    .prose h1 { font-size: 2rem; }
-    .prose h2 { font-size: 1.5rem; }
-    .prose h3 { font-size: 1.25rem; }
+    .prose h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin-top: 0;
+    }
+    .prose h2 { font-size: 1.35rem; font-weight: 600; }
+    .prose h3 { font-size: 1.12rem; font-weight: 600; }
     .prose p { margin: 1rem 0; }
     .prose a { color: var(--blue); text-decoration: none; }
-    .prose a:hover { text-decoration: underline; }
-    .prose code { background: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .prose a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .prose code { background: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; border: 1px solid var(--line); }
     .prose pre { background: var(--surface); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--line); }
-    .prose pre code { background: none; padding: 0; }
+    .prose pre code { background: none; padding: 0; border: none; }
     .prose ul, .prose ol { margin: 1rem 0; padding-left: 1.5rem; }
-    .prose li { margin: 0.5rem 0; }
+    .prose li { margin: 0.45rem 0; }
     .prose blockquote { border-left: 3px solid var(--blue); padding-left: 1rem; margin: 1.5rem 0; color: var(--muted); font-style: italic; }
     .prose hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
 
-    /* Inactive link style */
-    .row.inactive {
-      opacity: 0.5;
-      pointer-events: none;
-      cursor: not-allowed;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 24px;
     }
-    .row.inactive .name,
-    .row.inactive .desc { color: var(--faint); }
-    .row.inactive:hover .ic,
-    .row.inactive:hover .name { color: var(--faint); }
-    .row.inactive .go { display: none; }
-    .row.inactive::after {
-      content: "inativo";
-      font-size: 11px;
-      color: var(--faint);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+    .back-link:hover { color: var(--blue); }
 
-    @media (max-width: 480px) {
-      .layout { grid-template-columns: 1fr; gap: 0; padding: 56px 20px; }
-      .site-sidebar { position: static; margin-bottom: 40px; }
-      h1 { font-size: 2.1rem; }
-      .top { flex-direction: column; align-items: flex-start; gap: 16px; }
-      .sub, .recentes { margin-left: 0; }
-      .recentes a { flex-direction: column; gap: 2px; }
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 48px 20px 56px;
+      }
+      .site-sidebar { position: static; }
       .content { max-width: 100%; }
+      .sub { margin-left: 0; }
+      footer { padding: 24px 20px 48px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      .top { gap: 14px; }
     }
   </style>
 </head>
@@ -278,6 +434,7 @@
 <main class="layout">
   <header class="site-sidebar">
     <div class="top">
+      <img class="avatar" src="/p/pic.webp" alt="Foto de Sivaldo Davi" width="64" height="64">
       <div>
         <a class="home-link" href="/">
           <p class="kicker">Site pessoal</p>
@@ -292,52 +449,50 @@
     </a>
 
     {{ if .IsHome }}
-    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line);">
-      <div style="display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start;">
+    <div class="side-widgets">
+      <div class="side-widget">
         <span class="ic">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
         </span>
         <div>
-          <div style="font-weight: 500; font-size: 15.5px;">PIX</div>
-          <div style="font-size: 13.5px; color: var(--muted);">Sivaldo Davi Pereira · Nubank</div>
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem;">
-            <code id="pix-key-header" style="flex: 1; min-width: 180px; background: var(--surface); padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; font-family: var(--sans); font-size: 0.9rem; color: var(--text); text-align: center; user-select: all;">pix@sivaldodavi.com.br</code>
+          <div class="side-widget-title">PIX</div>
+          <div class="side-widget-sub">Sivaldo Davi Pereira · Nubank</div>
+          <div class="pix-controls">
+            <code id="pix-key-header" class="pix-code">pix@sivaldodavi.com.br</code>
             <button
+              type="button"
               id="pix-toggle-header"
+              class="btn-accent"
               onclick="togglePixDetailsHeader()"
-              style="padding: 0.5rem 1rem; background: var(--blue); color: var(--bg); border: none; border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.85rem; cursor: pointer; white-space: nowrap;"
-              onmouseover="this.style.opacity='0.9'"
-              onmouseout="this.style.opacity='1'"
-              aria-label="Mostrar QR code e copiar PIX">
+              aria-expanded="false"
+              aria-controls="pix-details-header">
               Mostrar QR code
             </button>
           </div>
-          <div id="pix-details-header" style="display: none; margin-top: 0.75rem;">
-            <div id="pix-qrcode-header" style="width: 160px; height: 160px; margin: 0 auto;"></div>
+          <div id="pix-details-header" class="pix-details">
+            <div id="pix-qrcode-header" class="pix-qr"></div>
             <button
-              onclick="copyPixKeyHeader()"
-              style="display: block; width: 100%; max-width: 280px; margin: 0.75rem auto 0; padding: 0.6rem 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.9rem; cursor: pointer;"
-              onmouseover="this.style.borderColor='var(--blue)'"
-              onmouseout="this.style.borderColor='var(--line)'"
-              aria-label="Copiar chave PIX">
+              type="button"
+              class="btn-ghost btn-copy-full"
+              onclick="copyPixKeyHeader(this)">
               Copiar chave PIX
             </button>
           </div>
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);">
+      <div class="side-widget">
         <span class="ic">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
         </span>
         <div>
-          <div style="font-weight: 500; font-size: 15.5px;">WhatsApp</div>
-          <div style="margin-top: 0.5rem;">
-            <a href="https://wa.me/5598981417363" target="_blank" rel="noopener" style="display: inline-block; padding: 0.5rem 1rem; background: var(--blue); color: var(--bg); border-radius: 6px; font-weight: 500; font-family: var(--sans); font-size: 0.9rem; text-decoration: none; white-space: nowrap;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">WhatsApp</a>
+          <div class="side-widget-title">WhatsApp</div>
+          <div style="margin-top: 8px;">
+            <a href="https://wa.me/5598981417363" target="_blank" rel="noopener" class="btn-accent">Conversar no WhatsApp</a>
           </div>
         </div>
       </div>
@@ -348,14 +503,17 @@
       var script = document.createElement('script');
       script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
       script.onload = function() {
-        new QRCode(document.getElementById('pix-qrcode-header'), {
-          text: 'pix@sivaldodavi.com.br',
-          width: 160,
-          height: 160,
-          colorDark: '#e7e7e4',
-          colorLight: '#17181a',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        var el = document.getElementById('pix-qrcode-header');
+        if (el && window.QRCode) {
+          new QRCode(el, {
+            text: 'pix@sivaldodavi.com.br',
+            width: 146,
+            height: 146,
+            colorDark: '#e7e7e4',
+            colorLight: '#17181a',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
       };
       document.head.appendChild(script);
     })();
@@ -363,58 +521,66 @@
     function togglePixDetailsHeader() {
       var details = document.getElementById('pix-details-header');
       var btn = document.getElementById('pix-toggle-header');
-      if (details.style.display === 'none') {
-        details.style.display = 'block';
-        btn.textContent = 'Ocultar QR code';
+      var open = details.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Ocultar QR code' : 'Mostrar QR code';
+    }
+
+    function showCopiedFeedback(btn) {
+      var original = btn.textContent;
+      btn.textContent = 'Copiado!';
+      btn.classList.add('btn-copied');
+      setTimeout(function() {
+        btn.textContent = original;
+        btn.classList.remove('btn-copied');
+      }, 2000);
+    }
+
+    function copyPixKeyHeader(btn) {
+      var key = document.getElementById('pix-key-header').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(function() {
+          showCopiedFeedback(btn);
+        }).catch(function() {
+          fallbackCopy(key, btn);
+        });
       } else {
-        details.style.display = 'none';
-        btn.textContent = 'Mostrar QR code';
+        fallbackCopy(key, btn);
       }
     }
 
-    function copyPixKeyHeader() {
-      var key = document.getElementById('pix-key-header').textContent;
-      navigator.clipboard.writeText(key).then(function() {
-        var btn = event.target;
-        var original = btn.textContent;
-        btn.textContent = 'Copiado!';
-        btn.style.background = '#22c55e';
-        btn.style.borderColor = '#22c55e';
-        btn.style.color = 'var(--bg)';
-        setTimeout(function() {
-          btn.textContent = original;
-          btn.style.background = '';
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 2000);
-      }).catch(function() {
-        var textarea = document.createElement('textarea');
-        textarea.value = key;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        var btn = event.target;
-        var original = btn.textContent;
-        btn.textContent = 'Copiado!';
-        btn.style.background = '#22c55e';
-        btn.style.borderColor = '#22c55e';
-        btn.style.color = 'var(--bg)';
-        setTimeout(function() {
-          btn.textContent = original;
-          btn.style.background = '';
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 2000);
-      });
+    function fallbackCopy(text, btn) {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showCopiedFeedback(btn);
     }
     </script>
+    {{ else }}
+    <nav class="side-nav" aria-label="Navegação">
+      <a href="/">← Início</a>
+      <a href="/artigos/" {{ if eq .Section "artigos" }}aria-current="page"{{ end }}>Textos</a>
+      <a href="/curriculo/" {{ if eq .RelPermalink "/curriculo/" }}aria-current="page"{{ end }}>Currículo</a>
+      <a href="/ambiente/" {{ if eq .RelPermalink "/ambiente/" }}aria-current="page"{{ end }}>Meu ambiente</a>
+      <a href="/software/" {{ if eq .RelPermalink "/software/" }}aria-current="page"{{ end }}>Software</a>
+      <a href="/hardware/" {{ if eq .RelPermalink "/hardware/" }}aria-current="page"{{ end }}>Hardware</a>
+      <a href="/websites/" {{ if eq .RelPermalink "/websites/" }}aria-current="page"{{ end }}>Websites</a>
+    </nav>
     {{ end }}
   </header>
   <div class="content">
     {{ block "main" . }}{{ end }}
   </div>
 </main>
-<footer>© {{ now.Year }} Sivaldo Davi</footer>
+<footer>
+  <span>© {{ now.Year }} Sivaldo Davi</span>
+  <span><a href="https://github.com/sivaldodavi" target="_blank" rel="noopener">GitHub</a> · <a href="https://git.sivaldodavi.com.br" target="_blank" rel="noopener">Git</a></span>
+</footer>
+{{ block "scripts" . }}{{ end }}
 </body>
 </html>

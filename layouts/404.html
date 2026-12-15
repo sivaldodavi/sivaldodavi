@@ -1,20 +1,42 @@
-{{ partial "header.html" . -}}
-{{ partial "navbar.html" . -}}
+{{ define "title" }}Página não encontrada · {{ .Site.Title }}{{ end }}
 
-<main>
-    <section class="post-body" style="text-align:center;">
-        <p class="page-intro" style="margin:0 auto 8px; text-align:center;">Erro 404</p>
-        <h1 class="page-title" style="text-align:center;">Essa página não existe.</h1>
-        <p class="page-intro" style="margin:0 auto 40px; text-align:center;">
-            O link pode estar quebrado, ou a página foi movida.
-        </p>
+{{ define "main" }}
+<section class="prose">
+  <p class="kicker">Erro 404</p>
+  <h1>Essa página não existe.</h1>
+  <p style="color: var(--muted);">O link pode estar quebrado ou a página foi movida.</p>
 
-        <ul class="linklist" style="display:inline-block; text-align:left;">
-            <li><a href="/">← Página inicial</a></li>
-            <li><a href="/curriculo/">Currículo</a></li>
-            <li><a href="/ambiente/">Meu ambiente</a></li>
-        </ul>
-    </section>
-</main>
-
-{{ partial "footer.html" . }}
+  <div style="margin-top: 28px;">
+    <a class="row" href="/">
+      <span class="ic">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </span>
+      <span>
+        <span class="name">Página inicial</span>
+        <span class="desc">Voltar para o início</span>
+      </span>
+      <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+    <a class="row" href="/artigos/">
+      <span class="ic">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span>
+        <span class="name">Textos</span>
+        <span class="desc">Publicações nos Substacks</span>
+      </span>
+      <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+    <a class="row" href="/curriculo/">
+      <span class="ic">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+      </span>
+      <span>
+        <span class="name">Currículo</span>
+        <span class="desc">Formação, cursos e eventos</span>
+      </span>
+      <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </div>
+</section>
+{{ end }}

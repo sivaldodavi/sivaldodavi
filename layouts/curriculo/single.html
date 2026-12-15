@@ -1,67 +1,106 @@
 {{ define "main" }}
-<article class="prose">
-  <header style="margin-bottom: 2rem;">
+<article class="prose cv-page">
+  <header class="cv-header">
     <h1>{{ .Title }}</h1>
   </header>
 
-  <section style="margin-top: 2rem;">
+  <section class="cv-section">
     <h2>Formação</h2>
-    <dl style="margin: 1rem 0; padding-left: 1rem;">
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Graduação em Direito</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Faculdade Supremo Redentor (FACSUR) · 2026–presente</dd>
+    <dl class="cv-list">
+      <div>
+        <dt>Graduação em Direito</dt>
+        <dd>Faculdade Supremo Redentor (FACSUR) · 2026–presente</dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Ensino médio e técnico em Agronegócio</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Fundação Bradesco, Unidade Pinheiro · 2022–2024</dd>
+      <div>
+        <dt>Ensino médio e técnico em Agronegócio</dt>
+        <dd>Fundação Bradesco, Unidade Pinheiro · 2022–2024</dd>
       </div>
     </dl>
   </section>
 
-  <section style="margin-top: 2rem;">
+  <section class="cv-section">
     <h2>Cursos e qualificações</h2>
-    <dl style="margin: 1rem 0; padding-left: 1rem;">
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">LIBRAS · nível intermediário</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Fundação Bradesco · Formação Inicial Continuada (FIC)</dd>
+    <dl class="cv-list">
+      <div>
+        <dt>LIBRAS · nível intermediário</dt>
+        <dd>Fundação Bradesco · Formação Inicial Continuada (FIC)</dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Inglês · nível básico</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      <div>
+        <dt>Inglês · nível básico</dt>
+        <dd>NewCenter Cursos</dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Informática básica</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      <div>
+        <dt>Informática básica</dt>
+        <dd>NewCenter Cursos</dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Pacote Office</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">NewCenter Cursos</dd>
+      <div>
+        <dt>Pacote Office</dt>
+        <dd>NewCenter Cursos</dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">Minicurso · A propaganda eleitoral e as novas regras para as eleições 2026</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Ordem dos Advogados do Brasil, Seccional do Maranhão · Escola Superior da Advocacia · 19 ago. 2026</dd>
-        <a style="display: inline-block; margin-top: 0.35rem; color: var(--blue);" href="https://pdf.sivaldodavi.com.br/pdf/shared/0414f606-aba3-41bf-9f2a-9de2896297d1" target="_blank" rel="noopener">Ver certificado</a>
+      <div>
+        <dt>Minicurso · A propaganda eleitoral e as novas regras para as eleições 2026</dt>
+        <dd>Ordem dos Advogados do Brasil, Seccional do Maranhão · Escola Superior da Advocacia · 19 ago. 2026</dd>
+        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/0414f606-aba3-41bf-9f2a-9de2896297d1" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
       </div>
     </dl>
   </section>
 
-  <section style="margin-top: 2rem;">
+  <section class="cv-section">
     <h2>Eventos acadêmicos</h2>
-    <dl style="margin: 1rem 0; padding-left: 1rem;">
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">V Jornada Jurídica da FACSUR</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas</dd>
-        <a style="display: inline-block; margin-top: 0.35rem; color: var(--blue);" href="https://pdf.sivaldodavi.com.br/pdf/shared/cfbc85c2-1a9e-497f-aef9-cfdafb0b95c5" target="_blank" rel="noopener">Ver certificado</a>
+    <dl class="cv-list">
+      <div>
+        <dt>V Jornada Jurídica da FACSUR</dt>
+        <dd>Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas</dd>
+        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/cfbc85c2-1a9e-497f-aef9-cfdafb0b95c5" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
       </div>
-      <div style="margin-bottom: 1.5rem;">
-        <dt style="font-weight: 600; color: var(--text);">2º Fórum de Políticas Penais da Baixada Maranhense</dt>
-        <dd style="color: var(--muted); margin-top: 0.25rem; margin-left: 0;">Pinheiro, MA · 10 set. 2026 · 10 horas</dd>
-        <a style="display: inline-block; margin-top: 0.35rem; color: var(--blue);" href="https://pdf.sivaldodavi.com.br/pdf/shared/b5383043-1b1d-4025-8b93-7452a3a0f9d4" target="_blank" rel="noopener">Ver certificado</a>
+      <div>
+        <dt>2º Fórum de Políticas Penais da Baixada Maranhense</dt>
+        <dd>Pinheiro, MA · 10 set. 2026 · 10 horas</dd>
+        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/b5383043-1b1d-4025-8b93-7452a3a0f9d4" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
       </div>
     </dl>
   </section>
 
-  {{/* Se tiver conteúdo adicional no markdown, renderiza abaixo */}}
   {{ .Content }}
 </article>
+{{ end }}
+
+{{ define "scripts" }}
+<style>
+.cv-header { margin-bottom: 1.75rem; }
+.cv-section { margin-top: 2rem; }
+.cv-section h2 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+.cv-list {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.cv-list > div {
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+.cv-list dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.cv-list dd {
+  color: var(--muted);
+  margin: 4px 0 0;
+  font-size: 14.5px;
+}
+.cv-cert {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+</style>
 {{ end }}

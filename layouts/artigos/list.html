@@ -1,33 +1,32 @@
-{{ define "title" }}Artigos · {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-<main class="artigos-page">
+<section class="artigos-page">
   <header class="artigos-header">
-    <h1>{{ .Title }}</h1>
-    <p class="artigos-description">{{ .Description }}</p>
+    <h1 class="artigos-heading">{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="artigos-description">{{ . }}</p>
+    {{ end }}
   </header>
 
-  <!-- Filtro por Publicação (Substack) -->
-  <div class="artigos-filtro">
-    <label for="filtro-publicacao" class="filtro-label">Filtrar por publicação:</label>
-    <select id="filtro-publicacao" class="filtro-select" aria-label="Selecionar publicação">
-      <option value="todas">Todas as publicações</option>
-      <option value="cosmogelho">Cosmogelho</option>
-      <option value="saopoesia">São Poesia</option>
-      <option value="direitodigital">Direito Digital</option>
-    </select>
+  <div class="artigos-filtro" role="region" aria-label="Filtro de publicações">
+    <div class="filtro-pills" role="tablist" aria-label="Filtrar por publicação">
+      <button type="button" class="filtro-pill is-active" data-pub="todas" role="tab" aria-selected="true">Todas</button>
+      <button type="button" class="filtro-pill" data-pub="cosmogelho" role="tab" aria-selected="false">Cosmogelho</button>
+      <button type="button" class="filtro-pill" data-pub="saopoesia" role="tab" aria-selected="false">São Poesia</button>
+      <button type="button" class="filtro-pill" data-pub="direitodigital" role="tab" aria-selected="false">Direito Digital</button>
+    </div>
     <span id="contador-artigos" class="filtro-contador"></span>
   </div>
 
   {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
   {{ $artigos = $artigos.ByDate.Reverse }}
 
-  <!-- Lista de Artigos -->
   <div class="artigos-grid" id="artigos-grid">
     {{ range $artigos }}
-    <article class="artigo-card" data-publicacao="{{ .Params.brand | default (path.Base .File.Dir) }}">
+    {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+    <article class="artigo-card" data-publicacao="{{ $brand }}">
       <header class="artigo-card-header">
-        {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
         <span class="artigo-brand badge-{{ $brand }}">
           {{ if eq $brand "cosmogelho" }}Cosmogelho
           {{ else if eq $brand "saopoesia" }}São Poesia
@@ -40,250 +39,212 @@
       {{ if .Params.excerpt }}
       <p class="artigo-excerpt">{{ .Params.excerpt }}</p>
       {{ end }}
-      <footer class="artigo-card-footer">
-        {{ if .Params.substack_url }}
-        <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="btn btn-primary">Ler no Substack ↗</a>
-        {{ end }}
-      </footer>
+      {{ if .Params.substack_url }}
+      <div class="artigo-card-footer">
+        <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="artigo-ext">Ler no Substack ↗</a>
+      </div>
+      {{ end }}
     </article>
     {{ end }}
   </div>
 
   {{ if not $artigos }}
-  <p class="empty-state">Nenhum artigo encontrado.</p>
+  <p class="empty-state">Nenhum texto encontrado.</p>
   {{ end }}
-</main>
+</section>
 {{ end }}
 
 {{ define "scripts" }}
 <script>
 (function() {
-  const select = document.getElementById('filtro-publicacao');
-  const cards = document.querySelectorAll('.artigo-card');
-  const contador = document.getElementById('contador-artigos');
+  var pills = document.querySelectorAll('.filtro-pill');
+  var cards = document.querySelectorAll('.artigo-card');
+  var contador = document.getElementById('contador-artigos');
 
   function atualizarContador() {
-    const visiveis = document.querySelectorAll('.artigo-card:not(.hidden)').length;
-    const total = cards.length;
-    contador.textContent = `${visiveis} de ${total} artigos`;
+    var visiveis = document.querySelectorAll('.artigo-card:not(.hidden)').length;
+    var total = cards.length;
+    contador.textContent = visiveis + ' de ' + total + ' textos';
   }
 
   function filtrar(publicacao) {
-    cards.forEach(card => {
-      const cardPub = card.dataset.publicacao;
-      if (publicacao === 'todas' || cardPub === publicacao) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
+    pills.forEach(function(pill) {
+      var active = pill.dataset.pub === publicacao;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-selected', String(active));
+    });
+    cards.forEach(function(card) {
+      var show = publicacao === 'todas' || card.dataset.publicacao === publicacao;
+      card.classList.toggle('hidden', !show);
     });
     atualizarContador();
   }
 
-  select.addEventListener('change', (e) => filtrar(e.target.value));
+  pills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      filtrar(pill.dataset.pub);
+    });
+  });
 
-  // Inicializar contador
   atualizarContador();
 })();
 </script>
 <style>
-.artigos-page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
 .artigos-header {
-  text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
-
-.artigos-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+.artigos-heading {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--text);
 }
-
 .artigos-description {
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 0.98rem;
+  margin: 0;
 }
-
 .artigos-filtro {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
-  padding: 1rem;
-  background: var(--card);
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-
-.filtro-label {
-  font-weight: 500;
-  white-space: nowrap;
+.filtro-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-
-.filtro-select {
-  flex: 1;
-  max-width: 300px;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: inherit;
-  font-size: 1rem;
-}
-
-.filtro-contador {
+.filtro-pill {
+  background: var(--surface);
   color: var(--muted);
-  font-size: 0.9rem;
-  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-
+.filtro-pill:hover {
+  color: var(--text);
+  border-color: var(--faint);
+}
+.filtro-pill.is-active {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: rgba(90, 169, 230, 0.45);
+}
+.filtro-contador {
+  color: var(--faint);
+  font-size: 12.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .artigos-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 14px;
 }
-
 .artigo-card {
-  padding: 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
-
 .artigo-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  background: var(--surface-hover);
+  border-color: rgba(90, 169, 230, 0.35);
+  transform: translateY(-1px);
 }
-
-.artigo-card.hidden {
-  display: none;
-}
-
+.artigo-card.hidden { display: none; }
 .artigo-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 0.5rem;
 }
-
 .artigo-brand {
-  font-size: 0.75rem;
+  font-size: 11px;
   font-weight: 600;
-  padding: 0.25rem 0.75rem;
+  padding: 3px 10px;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
-
 .badge-cosmogelho {
-  background: #fef3c7;
-  color: #92400e;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.28);
 }
-
 .badge-saopoesia {
-  background: #fce7f3;
-  color: #9d174d;
+  background: rgba(244, 114, 182, 0.14);
+  color: #f472b6;
+  border: 1px solid rgba(244, 114, 182, 0.28);
 }
-
 .badge-direitodigital {
-  background: #dbeafe;
-  color: #1e40af;
+  background: rgba(90, 169, 230, 0.14);
+  color: var(--blue);
+  border: 1px solid rgba(90, 169, 230, 0.28);
 }
-
-
-
 .artigo-date {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 12.5px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
 .artigo-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
   line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  border: none;
+  padding: 0;
 }
-
 .artigo-title a {
-  color: var(--fg);
+  color: var(--text);
   text-decoration: none;
 }
-
-.artigo-title a:hover {
-  color: var(--accent);
-}
-
+.artigo-title a:hover { color: var(--blue); }
 .artigo-excerpt {
   color: var(--muted);
-  margin: 0 0 1rem;
+  font-size: 14px;
+  margin: 0 0 12px;
   line-height: 1.6;
 }
-
 .artigo-card-footer {
   display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
-
-.btn {
+.artigo-ext {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  gap: 4px;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--blue);
   text-decoration: none;
-  transition: all 0.2s;
-  border: none;
-  cursor: pointer;
 }
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-fg);
+.artigo-ext:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.btn-primary:hover {
-  opacity: 0.9;
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--fg);
-}
-
-.btn-outline:hover {
-  background: var(--muted);
-}
-
 .empty-state {
   text-align: center;
   color: var(--muted);
-  padding: 3rem;
-}
-
-@media (max-width: 600px) {
-  .artigos-filtro {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .filtro-select {
-    max-width: none;
-  }
-  .artigo-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  padding: 3rem 1rem;
 }
 </style>
 {{ end }}
