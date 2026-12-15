@@ -1,0 +1,58 @@
+# Agenda de publicações do Sivaldo Davi
+# Edite os dias, atividades, plataformas e links conforme sua rotina.
+
+[[days]]
+name = "Todo dia"
+activity = "Nova publicação no São Poesia"
+platform = "Substack"
+url = "https://saopoesia.substack.com"
+note = "Publicado diariamente"
+
+[[days]]
+name = "Domingo"
+activity = "Artigo no Cosmogelho"
+platform = "Substack"
+url = "https://cosmogelho.substack.com"
+note = "Publicado toda semana"
+
+[[days]]
+name = "Segunda"
+activity = "Leitura de um artigo científico"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"
+
+[[days]]
+name = "Terça"
+activity = "Leitura de um artigo científico"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"
+
+[[days]]
+name = "Quarta"
+activity = "Leitura de um artigo científico"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"
+
+[[days]]
+name = "Quinta"
+activity = "Leitura de um artigo científico"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"
+
+[[days]]
+name = "Sexta"
+activity = "Leitura de um artigo científico"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"
+
+[[days]]
+name = "Sábado"
+activity = "Explicação do artigo da semana"
+platform = "Projeto"
+url = ""
+note = "A partir de janeiro"

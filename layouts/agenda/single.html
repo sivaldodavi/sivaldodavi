@@ -1,0 +1,45 @@
+{{ define "main" }}
+<section>
+  <h2>Agenda</h2>
+  <p class="agenda-intro">Minha agenda de publicações e projetos. Ajusto conforme a rotina evolui.</p>
+
+  <div class="agenda-table-wrap">
+    <table class="agenda-table">
+      <thead>
+        <tr>
+          <th>Dia</th>
+          <th>Atividade</th>
+          <th>Plataforma</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .Site.Data.agenda.days }}
+        <tr>
+          <td class="agenda-day">{{ .name }}</td>
+          <td class="agenda-activity">
+            {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
+          </td>
+          <td class="agenda-platform">{{ .platform }}</td>
+          <td class="agenda-note">{{ .note }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<style>
+.agenda-intro { color: var(--muted); margin-bottom: 1.5rem; }
+.agenda-table-wrap { overflow-x: auto; }
+.agenda-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.agenda-table th, .agenda-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.agenda-table th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.agenda-day { font-weight: 600; white-space: nowrap; }
+.agenda-activity a { text-decoration: underline; }
+.agenda-platform { white-space: nowrap; }
+.agenda-note { color: var(--muted); font-size: 0.85rem; }
+</style>
+{{ end }}
