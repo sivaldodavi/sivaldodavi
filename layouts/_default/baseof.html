@@ -19,7 +19,7 @@
 
   {{ $desc := "Cristão, estudante de Direito e pesquisador em formação. Tecnologia cívica, software livre e escrita." }}
   {{ with .Params.descricao }}{{ $desc = . }}{{ end }}
-  {{ with .Params.description }}{{ $desc = . }}{{ end }}
+  {{ with .Description }}{{ $desc = . }}{{ end }}
   {{ with .Params.excerpt }}{{ $desc = . }}{{ end }}
   <meta name="description" content="{{ $desc }}">
   <meta name="author" content="Sivaldo Davi">
