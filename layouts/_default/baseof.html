@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {{ $pageTitle := cond .IsHome .Site.Title (printf "%s · %s" .Title .Site.Title) }}
-  <title>{{ block "title" . }}{{ $pageTitle }}{{ end }}</title>
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}{{ end }}</title>
   <link rel="icon" type="image/webp" href="/p/pic.webp">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ with .OutputFormats.Get "RSS" }}
