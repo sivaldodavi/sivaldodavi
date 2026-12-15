@@ -3,43 +3,70 @@
   <h2>Agenda</h2>
   <p class="agenda-intro">Minha agenda de publicações e projetos. Ajusto conforme a rotina evolui.</p>
 
-  <div class="agenda-table-wrap">
-    <table class="agenda-table">
-      <thead>
-        <tr>
-          <th>Dia</th>
-          <th>Atividade</th>
-          <th>Plataforma</th>
-          <th>Observação</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{ range .Site.Data.agenda.days }}
-        <tr>
-          <td class="agenda-day">{{ .name }}</td>
-          <td class="agenda-activity">
-            {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
-          </td>
-          <td class="agenda-platform">{{ .platform }}</td>
-          <td class="agenda-note">{{ .note }}</td>
-        </tr>
-        {{ end }}
-      </tbody>
-    </table>
-  </div>
+  <ul class="agenda-list">
+    {{ range .Site.Data.agenda.days }}
+    <li class="agenda-item">
+      <span class="agenda-day">{{ .name }}</span>
+      <span class="agenda-activity">
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
+      </span>
+      <span class="agenda-platform">{{ .platform }}</span>
+      <span class="agenda-note">{{ .note }}</span>
+    </li>
+    {{ end }}
+  </ul>
 </section>
 {{ end }}
 
 {{ define "scripts" }}
 <style>
-.agenda-intro { color: var(--muted); margin-bottom: 1.5rem; }
-.agenda-table-wrap { overflow-x: auto; }
-.agenda-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.agenda-table th, .agenda-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.agenda-table th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.agenda-day { font-weight: 600; white-space: nowrap; }
-.agenda-activity a { text-decoration: underline; }
-.agenda-platform { white-space: nowrap; }
-.agenda-note { color: var(--muted); font-size: 0.85rem; }
+.agenda-intro {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0 0 16px;
+}
+.agenda-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.agenda-item {
+  display: grid;
+  grid-template-columns: 108px 1fr auto auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 13px 6px;
+  margin: 0 -6px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+.agenda-item:hover { background: rgba(255, 255, 255, 0.02); }
+.agenda-day {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--text);
+}
+.agenda-activity {
+  font-size: 14.5px;
+  color: var(--text);
+}
+.agenda-activity a { color: var(--text); text-decoration: none; }
+.agenda-activity a:hover { color: var(--blue); text-decoration: underline; }
+.agenda-platform {
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.agenda-note {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .agenda-item { grid-template-columns: 92px 1fr; }
+  .agenda-platform, .agenda-note { grid-column: 2; }
+}
 </style>
 {{ end }}
