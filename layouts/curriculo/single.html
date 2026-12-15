@@ -5,7 +5,7 @@
     <a class="btn-ghost" href="/arquivo.pdf" target="_blank" rel="noopener">Baixar PDF ↗</a>
   </header>
 
-  {{ $cv := hugo.Data.curriculo }}
+  {{ $cv := site.Data.curriculo }}
 
   {{ with $cv.formacao }}
   <section class="cv-section">

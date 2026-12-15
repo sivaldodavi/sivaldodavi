@@ -1,5 +1,5 @@
 baseURL = "https://sivaldodavi.com.br/"
-locale = "pt-br"
+languageCode = "pt-br"
 title = "Sivaldo Davi"
 
 disableKinds = ["taxonomy", "term"]
