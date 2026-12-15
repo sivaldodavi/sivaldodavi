@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  {{ $pageTitle := .Site.Title }}
-  {{ if not .IsHome }}
-    {{ $pageTitle = printf "%s · %s" .Title .Site.Title }}
-  {{ end }}
+  {{ $pageTitle := cond .IsHome .Site.Title (printf "%s · %s" .Title .Site.Title) }}
   <title>{{ block "title" . }}{{ $pageTitle }}{{ end }}</title>
   <link rel="icon" type="image/webp" href="/p/pic.webp">
   <link rel="canonical" href="{{ .Permalink }}">
