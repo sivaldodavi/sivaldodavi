@@ -70,53 +70,35 @@
     </a>
 
     {{ if .IsHome }}
-    <div class="side-widgets">
-      <div class="side-widget">
-        <span class="ic">
+    <div class="side-actions">
+      <details class="side-disclosure">
+        <summary class="side-action-row">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
-        </span>
-        <div>
-          <div class="side-widget-title">PIX</div>
+          <span>PIX</span>
+          <span class="side-action-hint">chave e QR</span>
+        </summary>
+        <div class="side-disclosure-body">
           <div class="side-widget-sub">Sivaldo Davi Pereira · Nubank</div>
-          <div class="pix-controls">
-            <code id="pix-key-header" class="pix-code">pix@sivaldodavi.com.br</code>
-            <button
-              type="button"
-              id="pix-toggle-header"
-              class="btn-accent"
-              onclick="togglePixDetailsHeader()"
-              aria-expanded="false"
-              aria-controls="pix-details-header">
-              Mostrar QR code
-            </button>
-          </div>
-          <div id="pix-details-header" class="pix-details">
-            <div id="pix-qrcode-header" class="pix-qr"></div>
-            <button
-              type="button"
-              class="btn-ghost btn-copy-full"
-              onclick="copyPixKeyHeader(this)">
-              Copiar chave PIX
-            </button>
-          </div>
+          <code id="pix-key-header" class="pix-code">pix@sivaldodavi.com.br</code>
+          <div id="pix-qrcode-header" class="pix-qr"></div>
+          <button
+            type="button"
+            class="btn-ghost btn-copy-full"
+            onclick="copyPixKeyHeader(this)">
+            Copiar chave PIX
+          </button>
         </div>
-      </div>
+      </details>
 
-      <div class="side-widget">
-        <span class="ic">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-        </span>
-        <div>
-          <div class="side-widget-title">WhatsApp</div>
-          <div style="margin-top: 8px;">
-            <a href="https://wa.me/5598981417363" target="_blank" rel="noopener" class="btn-accent">Conversar no WhatsApp</a>
-          </div>
-        </div>
-      </div>
+      <a class="side-action-row" href="https://wa.me/5598981417363" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>WhatsApp</span>
+        <span class="side-action-hint">↗</span>
+      </a>
     </div>
 
     <script>
@@ -138,14 +120,6 @@
       };
       document.head.appendChild(script);
     })();
-
-    function togglePixDetailsHeader() {
-      var details = document.getElementById('pix-details-header');
-      var btn = document.getElementById('pix-toggle-header');
-      var open = details.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Ocultar QR code' : 'Mostrar QR code';
-    }
 
     function showCopiedFeedback(btn) {
       var original = btn.textContent;
