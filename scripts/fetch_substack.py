@@ -147,17 +147,60 @@ def write_post(post):
     return True
 
 
+def update_readme(all_posts):
+    readme = ROOT / "README.md"
+    if not readme.exists() or not all_posts:
+        return False
+    text = readme.read_text(encoding="utf-8")
+    start_marker = "<!-- SUBSTACK-POSTS:START -->"
+    end_marker = "<!-- SUBSTACK-POSTS:END -->"
+    if start_marker not in text or end_marker not in text:
+        return False
+
+    brand_names = {
+        "cosmogelho": "Cosmogelho",
+        "saopoesia": "São Poesia",
+        "direitodigital": "Direito Digital",
+    }
+    latest = sorted(all_posts, key=lambda p: p["date"], reverse=True)[:3]
+    lines = [start_marker]
+    for p in latest:
+        date_br = p["date"][:10]
+        try:
+            date_br = datetime.fromisoformat(p["date"]).strftime("%d/%m/%Y")
+        except Exception:
+            pass
+        brand = brand_names.get(p["brand"], p["brand"])
+        lines.append(f"- [{p['title']}]({p['link']}) — *{brand}* ({date_br})")
+    lines.append(end_marker)
+    block = "\n".join(lines)
+
+    pattern = re.compile(
+        re.escape(start_marker) + r".*?" + re.escape(end_marker),
+        re.DOTALL,
+    )
+    new_text = pattern.sub(block, text, count=1)
+    if new_text == text:
+        return False
+    readme.write_text(new_text, encoding="utf-8")
+    return True
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     feeds = load_feeds()
     written = 0
+    all_posts = []
     for feed in feeds:
         print(f"Processando {feed['feed']} ...")
         posts = process_feed(feed)
+        all_posts.extend(posts)
         for p in posts:
             if write_post(p):
                 written += 1
                 print(f"  + {p['brand']}: {p['title']}")
+    if update_readme(all_posts):
+        print("  + README.md atualizado com os últimos textos.")
     print(f"Concluído. {written} arquivo(s) novo(s)/atualizado(s).")
 
 

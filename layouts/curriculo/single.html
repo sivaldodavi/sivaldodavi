@@ -2,105 +2,73 @@
 <article class="prose cv-page">
   <header class="cv-header">
     <h1>{{ .Title }}</h1>
+    <a class="btn-ghost" href="/arquivo.pdf" target="_blank" rel="noopener">Baixar PDF ↗</a>
   </header>
 
+  {{ $cv := site.Data.curriculo }}
+
+  {{ with $cv.formacao }}
   <section class="cv-section">
     <h2>Formação</h2>
     <dl class="cv-list">
+      {{ range . }}
       <div>
-        <dt>Graduação em Direito</dt>
-        <dd>Faculdade Supremo Redentor (FACSUR) · 2026–presente</dd>
+        <dt>{{ .titulo }}</dt>
+        <dd>{{ .detalhe }}</dd>
       </div>
-      <div>
-        <dt>Ensino médio e técnico em Agronegócio</dt>
-        <dd>Fundação Bradesco, Unidade Pinheiro · 2022–2024</dd>
-      </div>
+      {{ end }}
     </dl>
   </section>
+  {{ end }}
 
+  {{ with $cv.lideranca }}
+  <section class="cv-section">
+    <h2>Atuação comunitária e liderança</h2>
+    <dl class="cv-list">
+      {{ range . }}
+      <div>
+        <dt>{{ .titulo }}</dt>
+        <dd>{{ .detalhe }}</dd>
+      </div>
+      {{ end }}
+    </dl>
+  </section>
+  {{ end }}
+
+  {{ with $cv.cursos }}
   <section class="cv-section">
     <h2>Cursos e qualificações</h2>
     <dl class="cv-list">
+      {{ range . }}
       <div>
-        <dt>LIBRAS · nível intermediário</dt>
-        <dd>Fundação Bradesco · Formação Inicial Continuada (FIC)</dd>
+        <dt>{{ .titulo }}</dt>
+        <dd>{{ .detalhe }}</dd>
+        {{ with .certificado }}
+        <dd><a class="cv-cert" href="{{ . }}" target="_blank" rel="noopener">Ver certificado (PDF) ↗</a></dd>
+        {{ end }}
       </div>
-      <div>
-        <dt>Inglês · nível básico</dt>
-        <dd>NewCenter Cursos</dd>
-      </div>
-      <div>
-        <dt>Informática básica</dt>
-        <dd>NewCenter Cursos</dd>
-      </div>
-      <div>
-        <dt>Pacote Office</dt>
-        <dd>NewCenter Cursos</dd>
-      </div>
-      <div>
-        <dt>Minicurso · A propaganda eleitoral e as novas regras para as eleições 2026</dt>
-        <dd>Ordem dos Advogados do Brasil, Seccional do Maranhão · Escola Superior da Advocacia · 19 ago. 2026</dd>
-        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/0414f606-aba3-41bf-9f2a-9de2896297d1" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
-      </div>
+      {{ end }}
     </dl>
   </section>
+  {{ end }}
 
+  {{ with $cv.eventos }}
   <section class="cv-section">
     <h2>Eventos acadêmicos</h2>
     <dl class="cv-list">
+      {{ range . }}
       <div>
-        <dt>V Jornada Jurídica da FACSUR</dt>
-        <dd>Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas</dd>
-        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/cfbc85c2-1a9e-497f-aef9-cfdafb0b95c5" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
+        <dt>{{ .titulo }}</dt>
+        <dd>{{ .detalhe }}</dd>
+        {{ with .certificado }}
+        <dd><a class="cv-cert" href="{{ . }}" target="_blank" rel="noopener">Ver certificado (PDF) ↗</a></dd>
+        {{ end }}
       </div>
-      <div>
-        <dt>2º Fórum de Políticas Penais da Baixada Maranhense</dt>
-        <dd>Pinheiro, MA · 10 set. 2026 · 10 horas</dd>
-        <dd><a class="cv-cert" href="https://pdf.sivaldodavi.com.br/pdf/shared/b5383043-1b1d-4025-8b93-7452a3a0f9d4" target="_blank" rel="noopener">Ver certificado ↗</a></dd>
-      </div>
+      {{ end }}
     </dl>
   </section>
+  {{ end }}
 
   {{ .Content }}
 </article>
-{{ end }}
-
-{{ define "scripts" }}
-<style>
-.cv-header { margin-bottom: 1.75rem; }
-.cv-section { margin-top: 2rem; }
-.cv-section h2 {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-  margin-bottom: 16px;
-}
-.cv-list {
-  margin: 0;
-  display: grid;
-  gap: 18px;
-}
-.cv-list > div {
-  padding-left: 14px;
-  border-left: 2px solid var(--line);
-}
-.cv-list dt {
-  font-weight: 600;
-  color: var(--text);
-}
-.cv-list dd {
-  color: var(--muted);
-  margin: 4px 0 0;
-  font-size: 14.5px;
-}
-.cv-cert {
-  display: inline-block;
-  margin-top: 2px;
-  font-size: 13.5px;
-}
-</style>
 {{ end }}

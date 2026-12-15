@@ -12,15 +12,23 @@
 
 ## Sobre mim
 
-Cristão, estudante de Direito e pesquisador em formação. Tenho curiosidade por como ideias, tecnologia e sociedade se transformam mutuamente — com foco em **direito digital**, tecnologia cívica e ferramentas simples que favorecem autonomia sem complicar o essencial.
+Cristão, estudante de Direito e pesquisador em formação. Também atuo como presidente da UMP de Pinheiro e segundo-secretário da Federação da UMP do Centro-Oeste do Maranhão.
 
-Gosto de software livre, da filosofia Unix, de Linux e de escrita cuidadosa.
+Tenho curiosidade por como ideias, tecnologia e sociedade se transformam mutuamente — com foco em **direito digital**, tecnologia cívica, software livre e ferramentas simples que favorecem autonomia sem complicar o essencial.
 
 ## Projetos em destaque
 
 - **[Tecno Civismo](https://tecnocivismo.com.br/)** — iniciativa de tecnologia cívica de Pinheiro, MA.
 - **[EdilApp](https://edil.app.br/)** — acompanhamento e explicação de informações públicas municipais.
 - **[Assistente Acadêmico](https://trab.sivaldodavi.com.br/)** — apoio ao planejamento e desenvolvimento de trabalhos acadêmicos.
+
+## Últimos textos
+
+<!-- SUBSTACK-POSTS:START -->
+- [A impressão](https://saopoesia.substack.com/p/a-impressao) — *São Poesia* (25/11/2026)
+- [Mudo sortudo, ou sofredor](https://saopoesia.substack.com/p/mudo-sortudo-ou-sofredor) — *São Poesia* (24/11/2026)
+- [Boemia poesia](https://saopoesia.substack.com/p/boemia-poesia) — *São Poesia* (23/11/2026)
+<!-- SUBSTACK-POSTS:END -->
 
 ## Mapa de interesses
 
@@ -36,7 +44,7 @@ Gosto de software livre, da filosofia Unix, de Linux e de escrita cuidadosa.
     </td>
     <td width="33%" valign="top">
       <strong>Escrita &amp; comunidade</strong><br>
-      Produção acadêmica, Typst, fé cristã e ferramentas para projetos coletivos.
+      Produção acadêmica, Typst, fé cristã e liderança comunitária.
     </td>
   </tr>
 </table>

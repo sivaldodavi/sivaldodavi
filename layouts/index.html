@@ -45,7 +45,7 @@
 
 <section>
   <h2>Parcerias</h2>
-  <a class="row" href="https://www.clnexusolutions.com.br/">
+  <a class="row" href="https://www.clnexusolutions.com.br/" target="_blank" rel="noopener">
     <span class="ic">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
         <path d="m10 13.5 4-4"/>
@@ -60,6 +60,33 @@
     <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
   </a>
 </section>
+
+{{ $recentes := first 4 (where .Site.RegularPages "Section" "artigos").ByDate.Reverse }}
+{{ if $recentes }}
+<section>
+  <h2>Últimos textos</h2>
+  <ul class="recent-home-list">
+    {{ range $recentes }}
+    {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+    <li class="recent-home-item">
+      <a href="{{ .RelPermalink }}">
+        <span class="recent-home-title">{{ .Title }}</span>
+        <span class="recent-home-meta">
+          <span class="artigo-brand badge-{{ $brand }}">
+            {{ if eq $brand "cosmogelho" }}Cosmogelho
+            {{ else if eq $brand "saopoesia" }}São Poesia
+            {{ else if eq $brand "direitodigital" }}Direito Digital
+            {{ else }}{{ $brand | humanize }}{{ end }}
+          </span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+  <a class="more-link" href="/artigos/">Ver todos os textos →</a>
+</section>
+{{ end }}
 
 <section>
   <h2>Publicações e redes</h2>

@@ -32,6 +32,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add content/artigos/
+          git add content/artigos/ README.md
           git commit -m "Atualiza textos dos Substacks (RSS)"
           git push

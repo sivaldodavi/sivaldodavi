@@ -9,14 +9,23 @@
     {{ end }}
   </header>
 
-  <div class="artigos-filtro" role="region" aria-label="Filtro de publicações">
-    <div class="filtro-pills" role="tablist" aria-label="Filtrar por publicação">
-      <button type="button" class="filtro-pill is-active" data-pub="todas" role="tab" aria-selected="true">Todas</button>
-      <button type="button" class="filtro-pill" data-pub="cosmogelho" role="tab" aria-selected="false">Cosmogelho</button>
-      <button type="button" class="filtro-pill" data-pub="saopoesia" role="tab" aria-selected="false">São Poesia</button>
-      <button type="button" class="filtro-pill" data-pub="direitodigital" role="tab" aria-selected="false">Direito Digital</button>
+  <div class="artigos-tools" role="region" aria-label="Busca e filtro de publicações">
+    <input
+      type="search"
+      id="busca-artigos"
+      class="artigos-search"
+      placeholder="Buscar por título ou trecho…"
+      aria-label="Buscar textos por título ou trecho">
+
+    <div class="artigos-filtro">
+      <div class="filtro-pills" role="tablist" aria-label="Filtrar por publicação">
+        <button type="button" class="filtro-pill is-active" data-pub="todas" role="tab" aria-selected="true">Todas</button>
+        <button type="button" class="filtro-pill" data-pub="cosmogelho" role="tab" aria-selected="false">Cosmogelho</button>
+        <button type="button" class="filtro-pill" data-pub="saopoesia" role="tab" aria-selected="false">São Poesia</button>
+        <button type="button" class="filtro-pill" data-pub="direitodigital" role="tab" aria-selected="false">Direito Digital</button>
+      </div>
+      <span id="contador-artigos" class="filtro-contador"></span>
     </div>
-    <span id="contador-artigos" class="filtro-contador"></span>
   </div>
 
   {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
@@ -25,7 +34,10 @@
   <div class="artigos-grid" id="artigos-grid">
     {{ range $artigos }}
     {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
-    <article class="artigo-card" data-publicacao="{{ $brand }}">
+    <article
+      class="artigo-card"
+      data-publicacao="{{ $brand }}"
+      data-busca="{{ printf "%s %s" .Title (.Params.excerpt | default "") | lower }}">
       <header class="artigo-card-header">
         <span class="artigo-brand badge-{{ $brand }}">
           {{ if eq $brand "cosmogelho" }}Cosmogelho
@@ -48,9 +60,7 @@
     {{ end }}
   </div>
 
-  {{ if not $artigos }}
-  <p class="empty-state">Nenhum texto encontrado.</p>
-  {{ end }}
+  <p id="empty-artigos" class="empty-state" style="display: none;">Nenhum texto encontrado para esse filtro.</p>
 </section>
 {{ end }}
 
@@ -60,191 +70,40 @@
   var pills = document.querySelectorAll('.filtro-pill');
   var cards = document.querySelectorAll('.artigo-card');
   var contador = document.getElementById('contador-artigos');
+  var busca = document.getElementById('busca-artigos');
+  var emptyMsg = document.getElementById('empty-artigos');
+  var publicacaoAtiva = 'todas';
 
-  function atualizarContador() {
-    var visiveis = document.querySelectorAll('.artigo-card:not(.hidden)').length;
-    var total = cards.length;
-    contador.textContent = visiveis + ' de ' + total + ' textos';
-  }
+  function aplicarFiltros() {
+    var termo = (busca.value || '').trim().toLowerCase();
+    var visiveis = 0;
 
-  function filtrar(publicacao) {
-    pills.forEach(function(pill) {
-      var active = pill.dataset.pub === publicacao;
-      pill.classList.toggle('is-active', active);
-      pill.setAttribute('aria-selected', String(active));
-    });
     cards.forEach(function(card) {
-      var show = publicacao === 'todas' || card.dataset.publicacao === publicacao;
+      var matchPub = publicacaoAtiva === 'todas' || card.dataset.publicacao === publicacaoAtiva;
+      var matchBusca = !termo || (card.dataset.busca || '').indexOf(termo) !== -1;
+      var show = matchPub && matchBusca;
       card.classList.toggle('hidden', !show);
+      if (show) visiveis++;
     });
-    atualizarContador();
+
+    contador.textContent = visiveis + ' de ' + cards.length + ' textos';
+    emptyMsg.style.display = visiveis === 0 ? 'block' : 'none';
   }
 
   pills.forEach(function(pill) {
     pill.addEventListener('click', function() {
-      filtrar(pill.dataset.pub);
+      publicacaoAtiva = pill.dataset.pub;
+      pills.forEach(function(p) {
+        var active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
+      aplicarFiltros();
     });
   });
 
-  atualizarContador();
+  busca.addEventListener('input', aplicarFiltros);
+  aplicarFiltros();
 })();
 </script>
-<style>
-.artigos-header {
-  margin-bottom: 1.75rem;
-}
-.artigos-heading {
-  font-family: var(--serif);
-  font-size: 2.1rem;
-  font-weight: 400;
-  margin: 0 0 0.5rem;
-  color: var(--text);
-}
-.artigos-description {
-  color: var(--muted);
-  font-size: 0.98rem;
-  margin: 0;
-}
-.artigos-filtro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
-}
-.filtro-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.filtro-pill {
-  background: var(--surface);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-}
-.filtro-pill:hover {
-  color: var(--text);
-  border-color: var(--faint);
-}
-.filtro-pill.is-active {
-  background: var(--blue-soft);
-  color: var(--blue);
-  border-color: rgba(90, 169, 230, 0.45);
-}
-.filtro-contador {
-  color: var(--faint);
-  font-size: 12.5px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.artigos-grid {
-  display: grid;
-  gap: 14px;
-}
-.artigo-card {
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-}
-.artigo-card:hover {
-  background: var(--surface-hover);
-  border-color: rgba(90, 169, 230, 0.35);
-  transform: translateY(-1px);
-}
-.artigo-card.hidden { display: none; }
-.artigo-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.artigo-brand {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.badge-cosmogelho {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.28);
-}
-.badge-saopoesia {
-  background: rgba(244, 114, 182, 0.14);
-  color: #f472b6;
-  border: 1px solid rgba(244, 114, 182, 0.28);
-}
-.badge-direitodigital {
-  background: rgba(90, 169, 230, 0.14);
-  color: var(--blue);
-  border: 1px solid rgba(90, 169, 230, 0.28);
-}
-.artigo-date {
-  font-size: 12.5px;
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.artigo-title {
-  margin: 0 0 6px;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  font-weight: 400;
-  line-height: 1.3;
-  text-transform: none;
-  letter-spacing: normal;
-  border: none;
-  padding: 0;
-}
-.artigo-title a {
-  color: var(--text);
-  text-decoration: none;
-}
-.artigo-title a:hover { color: var(--blue); }
-.artigo-excerpt {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0 0 12px;
-  line-height: 1.6;
-}
-.artigo-card-footer {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.artigo-ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--blue);
-  text-decoration: none;
-}
-.artigo-ext:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.empty-state {
-  text-align: center;
-  color: var(--muted);
-  padding: 3rem 1rem;
-}
-</style>
 {{ end }}
