@@ -36,7 +36,7 @@
         </span>
         <time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
       </header>
-      <h2 class="artigo-title"><a href="{{ .Params.substack_url }}" target="_blank" rel="noopener">{{ .Title }}</a></h2>
+      <h2 class="artigo-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       {{ if .Params.excerpt }}
       <p class="artigo-excerpt">{{ .Params.excerpt }}</p>
       {{ end }}

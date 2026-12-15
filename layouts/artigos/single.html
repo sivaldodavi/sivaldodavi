@@ -1,10 +1,42 @@
 {{ define "main" }}
-<section class="page-text">
-  <div class="text-meta">
-    <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a><span class="dot"></span>
-    <span>{{ .Title }}</span>
-  </div>
-  <h1 class="text-title">{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<section class="artigo-single">
+  <header class="artigo-single-header">
+    {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+    <span class="artigo-brand badge-{{ $brand }}">
+      {{ if eq $brand "cosmogelho" }}Cosmogelho
+      {{ else if eq $brand "saopoesia" }}São Poesia
+      {{ else if eq $brand "direitodigital" }}Direito Digital
+      {{ else }}{{ $brand | humanize }}{{ end }}
+    </span>
+    {{ if .Date }}<time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>{{ end }}
+  </header>
+
+  <h1 class="artigo-single-title">
+    {{ if .Params.substack_url }}
+    <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener">{{ .Title }}</a>
+    {{ else }}{{ .Title }}{{ end }}
+  </h1>
+
+  {{ if .Params.excerpt }}
+  <p class="artigo-single-subtitle">{{ .Params.excerpt }}</p>
+  {{ end }}
+
+  {{ if .Params.substack_url }}
+  <p class="artigo-single-action">
+    <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="btn btn-primary">Ler no Substack ↗</a>
+  </p>
+  {{ end }}
 </section>
+{{ end }}
+
+{{ define "scripts" }}
+<style>
+.artigo-single { max-width: 640px; margin: 0 auto; padding: 2rem 1rem; }
+.artigo-single-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.artigo-single-title { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.75rem; }
+.artigo-single-title a { color: var(--fg); text-decoration: none; }
+.artigo-single-title a:hover { color: var(--accent, var(--link)); text-decoration: underline; }
+.artigo-single-subtitle { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.25rem; }
+.artigo-single-action { margin-top: 1.5rem; }
+</style>
 {{ end }}
