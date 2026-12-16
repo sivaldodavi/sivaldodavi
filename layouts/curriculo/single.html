@@ -1,11 +1,40 @@
 {{ define "main" }}
 <article class="prose cv-page">
   <header class="cv-header">
-    <h1>{{ .Title }}</h1>
+    <div>
+      <p class="cv-eyebrow">Perfil profissional</p>
+      <h1>{{ .Title }}</h1>
+    </div>
     <a class="btn-ghost" href="/arquivo.pdf" target="_blank" rel="noopener">Baixar PDF ↗</a>
   </header>
 
   {{ $cv := site.Data.curriculo }}
+
+  <p class="cv-summary">Estudante de Direito na FACSUR, com formação técnica em Agronegócio e atuação em pesquisa acadêmica, escrita e projetos de tecnologia cívica.</p>
+
+  {{ with $cv.habilitacoes }}
+  <section class="cv-section cv-professional-info">
+    <h2>Informações profissionais</h2>
+    <ul class="cv-tags">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with $cv.projetos }}
+  <section class="cv-section">
+    <h2>Projetos em destaque</h2>
+    <div class="cv-project-grid">
+      {{ range . }}
+      <a class="cv-project" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="cv-project-title">{{ .titulo }}</span>
+        <span class="cv-project-detail">{{ .detalhe }}</span>
+        <span class="cv-project-arrow" aria-hidden="true">↗</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
 
   {{ with $cv.formacao }}
   <section class="cv-section">
@@ -54,8 +83,8 @@
   {{ end }}
 
   {{ with $cv.cursos }}
-  <section class="cv-section">
-    <h2>Cursos e qualificações</h2>
+  <section class="cv-section cv-qualifications">
+    <h2>Competências e qualificações</h2>
     <dl class="cv-list">
       {{ range . }}
       <div>

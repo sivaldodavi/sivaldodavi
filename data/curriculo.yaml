@@ -41,3 +41,17 @@ eventos:
   - titulo: "2º Fórum de Políticas Penais da Baixada Maranhense"
     detalhe: "Pinheiro, MA · 10 set. 2026 · 10 horas"
     certificado: "/certificados/2-forum-politicas-penais-baixada-maranhense.pdf"
+
+projetos:
+  - titulo: "Tecno Civismo"
+    detalhe: "Iniciativa de tecnologia cívica de Pinheiro, MA"
+    url: "https://tecnocivismo.com.br/"
+  - titulo: "EdilApp"
+    detalhe: "Acompanha e explica informações públicas municipais"
+    url: "https://edil.app.br/"
+  - titulo: "Assistente Acadêmico"
+    detalhe: "Apoio ao planejamento e escrita de trabalhos acadêmicos"
+    url: "https://trab.sivaldodavi.com.br/"
+
+habilitacoes:
+  - "CNH categoria AB · Exerce Atividade Remunerada (EAR)"

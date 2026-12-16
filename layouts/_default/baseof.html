@@ -192,7 +192,6 @@
     {{ else }}
     <nav class="side-nav" aria-label="Navegação">
       <a href="/">← Início</a>
-      <a href="/agora/" {{ if eq .RelPermalink "/agora/" }}aria-current="page"{{ end }}>Agora</a>
       <a href="/artigos/" {{ if eq .Section "artigos" }}aria-current="page"{{ end }}>Textos</a>
       <a href="/agenda/" {{ if eq .RelPermalink "/agenda/" }}aria-current="page"{{ end }}>Agenda</a>
       <a href="/pesquisa/" {{ if eq .RelPermalink "/pesquisa/" }}aria-current="page"{{ end }}>Pesquisa</a>
@@ -233,6 +232,10 @@ function toggleTheme() {
   updateThemeLabel();
 }
 updateThemeLabel();
+var activeNavLink = document.querySelector('.side-nav a[aria-current="page"]');
+if (activeNavLink && window.matchMedia('(max-width: 820px)').matches) {
+  activeNavLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
 </script>
 {{ block "scripts" . }}{{ end }}
 </body>

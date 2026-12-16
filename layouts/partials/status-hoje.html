@@ -1,4 +1,12 @@
-{{ $today := now.Format "Monday" }}
+{{ $today := index (dict
+  "Sunday" "Domingo"
+  "Monday" "Segunda"
+  "Tuesday" "Terça"
+  "Wednesday" "Quarta"
+  "Thursday" "Quinta"
+  "Friday" "Sexta"
+  "Saturday" "Sábado"
+) (now.Format "Monday") }}
 {{ $todayDate := now.Format "2006-01-02" }}
 
 {{ $postedCosmo := false }}
