@@ -4,51 +4,45 @@
 
 <p align="center">
   <a href="https://sivaldodavi.com.br/">Site</a> ·
-  <a href="https://sivaldodavi.com.br/artigos/">Textos</a> ·
   <a href="https://sivaldodavi.com.br/pesquisa/">Pesquisa</a> ·
   <a href="https://sivaldodavi.com.br/curriculo/">Currículo</a> ·
   <a href="https://orcid.org/0009-0003-4277-6202">ORCID</a> ·
   <a href="https://lattes.cnpq.br/0213004367898500">Lattes</a> ·
-  <a href="https://codeberg.org/sivaldodavi">Codeberg</a>
+  <a href="mailto:sivaldo@sivaldodavi.com.br">Contato</a>
 </p>
 
-## Oi, eu sou o Sivaldo
+## Sobre
 
-Sou cristão, estudante de Direito e pesquisador em formação, de Pinheiro, no Maranhão. Também participo da liderança da União de Mocidade Presbiteriana local e da federação regional.
+Sou Sivaldo Davi, estudante de Direito e pesquisador em formação em Pinheiro, Maranhão. Interesso-me pelas relações entre direito, tecnologia e vida cotidiana — especialmente direito digital, tecnologia cívica, software livre e autonomia.
 
-Gosto de pensar nas relações entre direito, tecnologia e vida cotidiana — e de construir coisas úteis sem complicar o essencial. No momento, isso passa por direito digital, tecnologia cívica, software livre, pesquisa e escrita.
+Também participo da liderança da União de Mocidade Presbiteriana de Pinheiro e de sua federação regional.
 
-## Coisas que estou construindo
+## Navegue por tema
 
-- **[Tecno Civismo](https://tecnocivismo.com.br/)** — tecnologia cívica feita a partir da realidade de Pinheiro.
-- **[EdilApp](https://edil.app.br/)** — informações públicas municipais apresentadas de um jeito mais acessível.
-- **[Assistente Acadêmico](https://trab.sivaldodavi.com.br/)** — ferramentas de apoio ao planejamento e à escrita de trabalhos acadêmicos.
-
-## Escrita
-
-Escrevo sobre direito digital no **[Direito Digital](https://direitodigital.substack.com/)**, fé e cotidiano no **[Cosmogelho](https://cosmogelho.substack.com/)**, e poesia no **[São Poesia](https://saopoesia.substack.com/)**.
-
-### Textos mais recentes
-
-<!-- SUBSTACK-POSTS:START -->
-- [A impressão](https://saopoesia.substack.com/p/a-impressao) — *São Poesia* (25/11/2026)
-- [Mudo sortudo, ou sofredor](https://saopoesia.substack.com/p/mudo-sortudo-ou-sofredor) — *São Poesia* (24/11/2026)
-- [Boemia poesia](https://saopoesia.substack.com/p/boemia-poesia) — *São Poesia* (23/11/2026)
-<!-- SUBSTACK-POSTS:END -->
-
-## Assuntos que me puxam
-
-- **Direito e sociedade:** direito digital, dignidade humana e efeitos da tecnologia na vida cotidiana.
-- **Tecnologia e autonomia:** Linux, software livre, auto-hospedagem, ferramentas de terminal e tecnologia cívica.
-- **Pesquisa e criação:** pesquisa jurídica, escrita, Typst, fé cristã e vida em comunidade.
-
-## Por aí
-
-- **Site e textos:** [sivaldodavi.com.br](https://sivaldodavi.com.br/) · [Instagram — fé](https://instagram.com/sivaldodavi.teo) · [Instagram — direito digital](https://instagram.com/sivaldo.davi)
-- **Pesquisa:** [ORCID](https://orcid.org/0009-0003-4277-6202) · [Currículo Lattes](https://lattes.cnpq.br/0213004367898500) · [Academia.edu](https://independent.academia.edu/SivaldoDavi)
+- **Direito e pesquisa:** [produção acadêmica e perfis de pesquisa](https://sivaldodavi.com.br/pesquisa/) · [Currículo Lattes](https://lattes.cnpq.br/0213004367898500) · [ORCID](https://orcid.org/0009-0003-4277-6202)
+- **Escrita:** [textos publicados](https://sivaldodavi.com.br/artigos/) · [Direito Digital](https://direitodigital.substack.com/) · [Cosmogelho](https://cosmogelho.substack.com/) · [São Poesia](https://saopoesia.substack.com/)
+- **Tecnologia e vida digital:** [software](https://sivaldodavi.com.br/software/) · [hardware](https://sivaldodavi.com.br/hardware/) · [meu ambiente](https://sivaldodavi.com.br/ambiente/)
 - **Código:** [GitHub](https://github.com/sivaldodavi) · [Codeberg](https://codeberg.org/sivaldodavi)
-- **Contato:** [sivaldo@sivaldodavi.com.br](mailto:sivaldo@sivaldodavi.com.br)
 
-<p align="center">
-  <sub>Feito com curiosidade, cuidado e preferência por coisas simples.</sub>
-</p>
+## Sobre este repositório
+
+Este repositório contém o código e o conteúdo do [meu site pessoal](https://sivaldodavi.com.br/), feito com [Hugo](https://gohugo.io/).
+
+- `content/` — páginas e artigos.
+- `layouts/` e `assets/css/` — templates e estilos.
+- `data/` — dados da agenda e do currículo.
+- `static/` — arquivos públicos, incluindo o PDF do currículo.
+
+Para executar localmente, instale Hugo **0.147.7** (Extended) e rode:
+
+```sh
+hugo server
+```
+
+Para gerar a versão de produção:
+
+```sh
+hugo --minify
+```
+
+O site é compilado automaticamente pelo GitHub Actions nas atualizações do repositório.
