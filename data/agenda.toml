@@ -17,42 +17,42 @@ note = "Publicado toda semana"
 
 [[days]]
 name = "Segunda"
-activity = "Leitura de um artigo científico"
+activity = "Leitura e estudo do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Um artigo por semana"
 
 [[days]]
 name = "Terça"
-activity = "Leitura de um artigo científico"
+activity = "Leitura e estudo do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Um artigo por semana"
 
 [[days]]
 name = "Quarta"
-activity = "Leitura de um artigo científico"
+activity = "Leitura e estudo do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Um artigo por semana"
 
 [[days]]
 name = "Quinta"
-activity = "Leitura de um artigo científico"
+activity = "Leitura e estudo do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Um artigo por semana"
 
 [[days]]
 name = "Sexta"
-activity = "Leitura de um artigo científico"
+activity = "Leitura e estudo do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Um artigo por semana"
 
 [[days]]
 name = "Sábado"
 activity = "Explicação do artigo da semana"
 platform = "Projeto"
 url = ""
-note = "A partir de janeiro"
+note = "Marcação no sábado"
