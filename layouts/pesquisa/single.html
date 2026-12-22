@@ -1,0 +1,58 @@
+{{ define "main" }}
+<article class="prose cv-page">
+  <header class="cv-header">
+    <div>
+      <p class="cv-eyebrow">Direito e produção científica</p>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </header>
+  <p class="research-intro">Trabalhos apresentados e identificadores de pesquisa em um só lugar.</p>
+
+  {{ $cv := site.Data.curriculo }}
+
+  <section class="cv-section">
+    <h2>Perfis acadêmicos</h2>
+    <div class="profile-grid">
+      <a class="profile-card" href="https://orcid.org/0009-0003-4277-6202" target="_blank" rel="noopener">
+        <span class="profile-card-label">Identificador de pesquisa</span>
+        <span class="profile-card-title">ORCID</span>
+        <span class="profile-card-detail">0009-0003-4277-6202</span>
+        <span class="profile-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="profile-card" href="https://lattes.cnpq.br/0213004367898500" target="_blank" rel="noopener">
+        <span class="profile-card-label">Currículo acadêmico</span>
+        <span class="profile-card-title">Currículo Lattes</span>
+        <span class="profile-card-detail">CNPq</span>
+        <span class="profile-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="profile-card" href="https://independent.academia.edu/SivaldoDavi" target="_blank" rel="noopener">
+        <span class="profile-card-label">Publicações</span>
+        <span class="profile-card-title">Academia.edu</span>
+        <span class="profile-card-detail">independent.academia.edu</span>
+        <span class="profile-card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  {{ with $cv.producao }}
+  <section class="cv-section">
+    <h2>Trabalhos publicados e apresentados</h2>
+    <div class="research-grid">
+      {{ range . }}
+      <article class="research-card">
+        <div class="research-card-top">
+          <span class="project-pill">{{ .tipo }}</span>
+        </div>
+        <h3 class="research-title">{{ .titulo }}</h3>
+        <p class="research-meta">{{ .evento }}</p>
+        <p class="research-authors"><strong>Autores:</strong> {{ .autores }} · <strong>Orientação:</strong> {{ .orientacao }}</p>
+        {{ with .documento }}
+        <a class="research-link" href="{{ . }}" target="_blank" rel="noopener">Lista de trabalhos aprovados (PDF) ↗</a>
+        {{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

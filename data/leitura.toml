@@ -1,0 +1,18 @@
+# Leitura semanal: um artigo por semana, lido e estudado ao longo da semana.
+# Edite os campos abaixo para publicar o artigo atual e seus estudos.
+
+[artigo]
+titulo = "Artigo da semana (preencher)"
+url = ""
+autor = ""
+periodo = "Semana atual"
+
+[[estudos]]
+data = ""
+titulo = "Leitura inicial"
+nota = "Anotações da leitura inicial."
+
+[[estudos]]
+data = ""
+titulo = "Estudo aprofundado"
+nota = "Anotações do estudo aprofundado."

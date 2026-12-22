@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="artigo-single">
+  <a class="back-link" href="/artigos/">← Todos os textos</a>
+
+  <header class="artigo-single-header">
+    {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+    <span class="artigo-brand badge-{{ $brand }}">
+      {{ if eq $brand "cosmogelho" }}Cosmogelho
+      {{ else if eq $brand "saopoesia" }}São Poesia
+      {{ else if eq $brand "direitodigital" }}Direito Digital
+      {{ else }}{{ $brand | humanize }}{{ end }}
+    </span>
+    {{ if .Date }}<time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>{{ end }}
+  </header>
+
+  <h1 class="artigo-single-title">
+    {{ if .Params.substack_url }}
+    <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener">{{ .Title }}</a>
+    {{ else }}{{ .Title }}{{ end }}
+  </h1>
+
+  {{ if .Params.excerpt }}
+  <p class="artigo-single-subtitle">{{ .Params.excerpt }}</p>
+  {{ end }}
+
+  {{ if .Params.substack_url }}
+  <div class="artigo-single-action">
+    <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="btn-accent">Ler no Substack ↗</a>
+  </div>
+  {{ end }}
+</article>
+{{ end }}

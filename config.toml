@@ -1,0 +1,11 @@
+baseURL = "https://sivaldodavi.com.br/"
+languageCode = "pt-br"
+title = "Sivaldo Davi"
+
+disableKinds = ["taxonomy", "term"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      hardWraps = true
+      unsafe = true

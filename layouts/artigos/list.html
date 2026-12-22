@@ -1,0 +1,137 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<section class="artigos-page">
+  <header class="artigos-header">
+    <h1 class="artigos-heading">{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="artigos-description">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  {{ $artigos := where .Site.RegularPages "Section" "artigos" }}
+  {{ $artigos = $artigos.ByDate.Reverse }}
+
+  {{ $destaqueDD := first 1 (where $artigos "Params.brand" "direitodigital") }}
+  {{ $destaqueCG := first 1 (where $artigos "Params.brand" "cosmogelho") }}
+  {{ $destaqueSP := first 1 (where $artigos "Params.brand" "saopoesia") }}
+  {{ $destaques := slice }}
+  {{ range $destaqueDD }}{{ $destaques = $destaques | append . }}{{ end }}
+  {{ range $destaqueCG }}{{ $destaques = $destaques | append . }}{{ end }}
+  {{ range $destaqueSP }}{{ $destaques = $destaques | append . }}{{ end }}
+
+  {{ if $destaques }}
+  <div class="starter-box">
+    <p class="starter-label">Comece por aqui · um texto de cada publicação</p>
+    <div class="starter-grid">
+      {{ range $destaques }}
+      {{ $brand := .Params.brand | lower }}
+      <a class="starter-item" href="{{ .RelPermalink }}">
+        <span class="artigo-brand badge-{{ $brand }}">
+          {{ if eq $brand "cosmogelho" }}Cosmogelho
+          {{ else if eq $brand "saopoesia" }}São Poesia
+          {{ else if eq $brand "direitodigital" }}Direito Digital
+          {{ else }}{{ $brand | humanize }}{{ end }}
+        </span>
+        <span class="starter-title">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+
+  <div class="artigos-tools" role="region" aria-label="Busca e filtro de publicações">
+    <input
+      type="search"
+      id="busca-artigos"
+      class="artigos-search"
+      placeholder="Buscar por título ou trecho…"
+      aria-label="Buscar textos por título ou trecho">
+
+    <div class="artigos-filtro">
+      <div class="filtro-pills" role="tablist" aria-label="Filtrar por publicação">
+        <button type="button" class="filtro-pill is-active" data-pub="todas" role="tab" aria-selected="true">Todas</button>
+        <button type="button" class="filtro-pill" data-pub="cosmogelho" role="tab" aria-selected="false">Cosmogelho</button>
+        <button type="button" class="filtro-pill" data-pub="saopoesia" role="tab" aria-selected="false">São Poesia</button>
+        <button type="button" class="filtro-pill" data-pub="direitodigital" role="tab" aria-selected="false">Direito Digital</button>
+      </div>
+      <span id="contador-artigos" class="filtro-contador"></span>
+    </div>
+  </div>
+
+  <div class="artigos-grid" id="artigos-grid">
+    {{ range $artigos }}
+    {{ $brand := .Params.brand | default (path.Base .File.Dir) | lower }}
+    <article
+      class="artigo-card"
+      data-publicacao="{{ $brand }}"
+      data-busca="{{ printf "%s %s" .Title (.Params.excerpt | default "") | lower }}">
+      <header class="artigo-card-header">
+        <span class="artigo-brand badge-{{ $brand }}">
+          {{ if eq $brand "cosmogelho" }}Cosmogelho
+          {{ else if eq $brand "saopoesia" }}São Poesia
+          {{ else if eq $brand "direitodigital" }}Direito Digital
+          {{ else }}{{ $brand | humanize }}{{ end }}
+        </span>
+        <time class="artigo-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+      </header>
+      <h2 class="artigo-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ if .Params.excerpt }}
+      <p class="artigo-excerpt">{{ .Params.excerpt }}</p>
+      {{ end }}
+      {{ if .Params.substack_url }}
+      <div class="artigo-card-footer">
+        <a href="{{ .Params.substack_url }}" target="_blank" rel="noopener" class="artigo-ext">Ler no Substack ↗</a>
+      </div>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+
+  <p id="empty-artigos" class="empty-state" style="display: none;">Nenhum texto encontrado para esse filtro.</p>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function() {
+  var pills = document.querySelectorAll('.filtro-pill');
+  var cards = document.querySelectorAll('.artigo-card');
+  var contador = document.getElementById('contador-artigos');
+  var busca = document.getElementById('busca-artigos');
+  var emptyMsg = document.getElementById('empty-artigos');
+  var publicacaoAtiva = 'todas';
+
+  function aplicarFiltros() {
+    var termo = (busca.value || '').trim().toLowerCase();
+    var visiveis = 0;
+
+    cards.forEach(function(card) {
+      var matchPub = publicacaoAtiva === 'todas' || card.dataset.publicacao === publicacaoAtiva;
+      var matchBusca = !termo || (card.dataset.busca || '').indexOf(termo) !== -1;
+      var show = matchPub && matchBusca;
+      card.classList.toggle('hidden', !show);
+      if (show) visiveis++;
+    });
+
+    contador.textContent = visiveis + ' de ' + cards.length + ' textos';
+    emptyMsg.style.display = visiveis === 0 ? 'block' : 'none';
+  }
+
+  pills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      publicacaoAtiva = pill.dataset.pub;
+      pills.forEach(function(p) {
+        var active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
+      aplicarFiltros();
+    });
+  });
+
+  busca.addEventListener('input', aplicarFiltros);
+  aplicarFiltros();
+})();
+</script>
+{{ end }}

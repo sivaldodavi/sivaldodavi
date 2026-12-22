@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="prose">
+  <header style="margin-bottom: 2rem;">
+    <h1>{{ .Title }}</h1>
+    {{ if .Date }}
+    <time style="color: var(--muted); font-size: 14px; font-family: var(--sans);">{{ .Date.Format "02/01/2006" }}</time>
+    {{ end }}
+  </header>
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="prose">
+  <header style="margin-bottom: 2rem;">
+    <h1>{{ .Title }}</h1>
+    {{ if .Date }}<time style="color: var(--muted); font-size: 14px; font-family: var(--sans);">{{ .Date.Format "02/01/2006" }}</time>{{ end }}
+  </header>
+  {{ .Content }}
+
+  {{ with .Site.Data.leitura.artigo }}
+  <section style="margin-top: 2rem;">
+    <h2>Artigo da semana</h2>
+    <p><strong>{{ .titulo }}</strong></p>
+    {{ with .autor }}<p>Autor: {{ . }}</p>{{ end }}
+    {{ with .periodo }}<p>Período: {{ . }}</p>{{ end }}
+    {{ with .url }}<p><a href="{{ . }}" target="_blank" rel="noopener">Abrir artigo</a></p>{{ end }}
+  </section>
+  {{ end }}
+
+  {{ with .Site.Data.leitura.estudos }}
+  <section style="margin-top: 2rem;">
+    <h2>Leituras e estudos</h2>
+    <ul>
+      {{ range . }}
+      <li>
+        {{ if .data }}<time>{{ .data }}</time> · {{ end }}<strong>{{ .titulo }}</strong>
+        {{ with .nota }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

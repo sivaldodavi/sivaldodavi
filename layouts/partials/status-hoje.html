@@ -1,0 +1,54 @@
+{{ $today := index (dict
+  "Sunday" "Domingo"
+  "Monday" "Segunda"
+  "Tuesday" "Terça"
+  "Wednesday" "Quarta"
+  "Thursday" "Quinta"
+  "Friday" "Sexta"
+  "Saturday" "Sábado"
+) (now.Format "Monday") }}
+{{ $todayDate := now.Format "2006-01-02" }}
+
+{{ $postedCosmo := false }}
+{{ $postedSao := false }}
+{{ range where .Site.RegularPages "Section" "artigos" }}
+  {{ if eq (.Date.Format "2006-01-02") $todayDate }}
+    {{ if eq (.Params.brand | default (path.Base .File.Dir) | lower) "cosmogelho" }}{{ $postedCosmo = true }}{{ end }}
+    {{ if eq (.Params.brand | default (path.Base .File.Dir) | lower) "saopoesia" }}{{ $postedSao = true }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $items := slice }}
+{{ range .Site.Data.agenda.days }}
+  {{ if or (eq .name $today) (eq .name "Todo dia") }}
+    {{ $items = $items | append . }}
+  {{ end }}
+{{ end }}
+
+{{ if $items }}
+<section>
+  <h2>Status de hoje</h2>
+  <p class="status-sub">{{ now.Format "02/01/2006" }} · {{ $today }}</p>
+  <ul class="status-list">
+    {{ range $items }}
+    <li class="status-item">
+      <span class="status-activity">
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
+      </span>
+      <span class="status-meta">
+        <span class="status-platform">{{ .platform }}</span>
+        {{ if eq .platform "Substack" }}
+          {{ if eq .activity "Artigo no Cosmogelho" }}
+            {{ if $postedCosmo }}<span class="status-badge status-ok">publicado</span>{{ else }}<span class="status-badge status-pending">pendente</span>{{ end }}
+          {{ else if eq .activity "Nova publicação no São Poesia" }}
+            {{ if $postedSao }}<span class="status-badge status-ok">publicado</span>{{ else }}<span class="status-badge status-pending">pendente</span>{{ end }}
+          {{ end }}
+        {{ else }}
+          <span class="status-badge status-info">agendado</span>
+        {{ end }}
+      </span>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

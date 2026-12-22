@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{ $todayName := index (dict
+  "Sunday" "Domingo"
+  "Monday" "Segunda"
+  "Tuesday" "Terça"
+  "Wednesday" "Quarta"
+  "Thursday" "Quinta"
+  "Friday" "Sexta"
+  "Saturday" "Sábado"
+) (now.Format "Monday") }}
+
+<section class="agenda-page">
+  <h2>Agenda</h2>
+  <p class="agenda-intro">Um panorama semanal das publicações e projetos em andamento.</p>
+
+  {{ range .Site.Data.agenda.days }}
+  {{ if eq .name "Todo dia" }}
+  <article class="agenda-daily">
+    <span class="agenda-daily-label">Todos os dias</span>
+    <span class="agenda-activity">
+      {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
+    </span>
+    <span class="agenda-meta">{{ .platform }} · {{ .note }}</span>
+  </article>
+  {{ end }}
+  {{ end }}
+
+  <div class="agenda-week">
+    {{ range .Site.Data.agenda.days }}
+    {{ if ne .name "Todo dia" }}
+    <article class="agenda-day-card{{ if eq .name $todayName }} is-today{{ end }}" data-weekday="{{ .name | lower }}">
+      <div class="agenda-day-heading">
+        <h3 class="agenda-day">{{ .name }}</h3>
+        <span class="agenda-today"{{ if ne .name $todayName }} hidden{{ end }}>Hoje</span>
+      </div>
+      <span class="agenda-activity">
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .activity }}</a>{{ else }}{{ .activity }}{{ end }}
+      </span>
+      <span class="agenda-meta">{{ .platform }} · {{ .note }}</span>
+    </article>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function() {
+  var weekdays = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  var today = weekdays[new Date().getDay()];
+  document.querySelectorAll('.agenda-day-card').forEach(function(day) {
+    day.classList.remove('is-today');
+    day.querySelector('.agenda-today').hidden = true;
+  });
+  var card = document.querySelector('.agenda-day-card[data-weekday="' + today + '"]');
+  if (!card) return;
+  card.classList.add('is-today');
+  card.querySelector('.agenda-today').hidden = false;
+})();
+</script>
+{{ end }}

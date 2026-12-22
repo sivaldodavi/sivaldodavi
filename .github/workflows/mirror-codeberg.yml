@@ -1,0 +1,50 @@
+name: Mirror to Codeberg
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeberg-mirror-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Push all Git refs to Codeberg
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$CODEBERG_TOKEN" ]]; then
+            echo "::error::Add the CODEBERG_TOKEN Actions secret to this repository."
+            exit 1
+          fi
+
+          repository="${GITHUB_REPOSITORY#*/}"
+          temp_dir=$(mktemp -d)
+          trap 'rm -rf "$temp_dir"' EXIT
+
+          git clone --mirror "https://github.com/${GITHUB_REPOSITORY}.git" "$temp_dir/repo.git"
+
+          cat >"$temp_dir/askpass.sh" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' sivaldodavi ;;
+            *Password*) printf '%s\n' "$CODEBERG_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$temp_dir/askpass.sh"
+
+          GIT_ASKPASS="$temp_dir/askpass.sh" \
+          GIT_TERMINAL_PROMPT=0 \
+            git --git-dir="$temp_dir/repo.git" \
+              push --mirror "https://codeberg.org/sivaldodavi/${repository}.git"

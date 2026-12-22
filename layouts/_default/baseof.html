@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {{ $pageTitle := cond .IsHome .Site.Title (printf "%s · %s" .Title .Site.Title) }}
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}{{ end }}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/p/pic.webp?v=2">
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} (RSS)" href="{{ .Permalink }}">
+  {{ end }}
+
+  {{ if or .Params.noindex (eq .Kind "404") }}
+  <meta name="robots" content="noindex, nofollow">
+  {{ else }}
+  <meta name="robots" content="index, follow">
+  {{ end }}
+
+  {{ $desc := "Cristão, estudante de Direito e pesquisador em formação. Tecnologia cívica, software livre e escrita." }}
+  {{ with .Params.descricao }}{{ $desc = . }}{{ end }}
+  {{ with .Description }}{{ $desc = . }}{{ end }}
+  {{ with .Params.excerpt }}{{ $desc = . }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="Sivaldo Davi">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Section "artigos") }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ $ogImage := "/og-card.png" | absURL }}
+  {{ with .Params.capa }}{{ $ogImage = . | absURL }}{{ end }}
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sivaldo Davi — Direito, tecnologia e pesquisa">
+  {{ if and .IsPage (eq .Section "artigos") .Date }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{ end }}
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sivaldo Davi Pereira",
+    "alternateName": "Sivaldo Davi",
+    "url": "https://sivaldodavi.com.br/",
+    "image": "https://sivaldodavi.com.br/p/pic.webp?v=2",
+    "email": "mailto:sivaldo@sivaldodavi.com.br",
+    "sameAs": [
+      "https://orcid.org/0009-0003-4277-6202",
+      "https://lattes.cnpq.br/0213004367898500",
+      "https://independent.academia.edu/SivaldoDavi",
+      "https://github.com/sivaldodavi",
+      "https://codeberg.org/sivaldodavi",
+      "https://direitodigital.substack.com/",
+      "https://cosmogelho.substack.com/",
+      "https://saopoesia.substack.com/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+</head>
+<body>
+<main class="layout">
+  <header class="site-sidebar">
+    <div class="top">
+      <img class="avatar" src="/p/pic.webp?v=2" alt="Foto de Sivaldo Davi" width="64" height="64">
+      <div>
+        <a class="home-link" href="/">
+          <p class="kicker">Site pessoal</p>
+          <h1>Sivaldo Davi</h1>
+        </a>
+      </div>
+    </div>
+    <p class="bio">Cristão, estudante de Direito e pesquisador em formação. Também faço coisas com tecnologia.</p>
+    <a class="mail" href="mailto:sivaldo@sivaldodavi.com.br">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      sivaldo@sivaldodavi.com.br
+    </a>
+
+    {{ if .IsHome }}
+    <div class="side-actions">
+      <details class="side-disclosure">
+        <summary class="side-action-row">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>PIX</span>
+          <span class="side-action-hint">chave e QR</span>
+        </summary>
+        <div class="side-disclosure-body">
+          <div class="side-widget-sub">Sivaldo Davi Pereira · Nubank</div>
+          <code id="pix-key-header" class="pix-code">pix@sivaldodavi.com.br</code>
+          <div id="pix-qrcode-header" class="pix-qr"></div>
+          <button
+            type="button"
+            class="btn-ghost btn-copy-full"
+            onclick="copyPixKeyHeader(this)">
+            Copiar chave PIX
+          </button>
+        </div>
+      </details>
+
+      <a class="side-action-row" href="https://wa.me/5598981417363" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>WhatsApp</span>
+        <span class="side-action-hint">↗</span>
+      </a>
+    </div>
+
+    <script>
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+      script.onload = function() {
+        var el = document.getElementById('pix-qrcode-header');
+        if (el && window.QRCode) {
+          new QRCode(el, {
+            text: 'pix@sivaldodavi.com.br',
+            width: 146,
+            height: 146,
+            colorDark: '#e7e7e4',
+            colorLight: '#17181a',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      };
+      document.head.appendChild(script);
+    })();
+
+    function showCopiedFeedback(btn) {
+      var original = btn.textContent;
+      btn.textContent = 'Copiado!';
+      btn.classList.add('btn-copied');
+      setTimeout(function() {
+        btn.textContent = original;
+        btn.classList.remove('btn-copied');
+      }, 2000);
+    }
+
+    function copyPixKeyHeader(btn) {
+      var key = document.getElementById('pix-key-header').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(function() {
+          showCopiedFeedback(btn);
+        }).catch(function() {
+          fallbackCopy(key, btn);
+        });
+      } else {
+        fallbackCopy(key, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showCopiedFeedback(btn);
+    }
+    </script>
+    {{ else }}
+    <nav class="side-nav" aria-label="Navegação">
+      <a href="/">← Início</a>
+      <a href="/artigos/" {{ if eq .Section "artigos" }}aria-current="page"{{ end }}>Textos</a>
+      <a href="/agenda/" {{ if eq .RelPermalink "/agenda/" }}aria-current="page"{{ end }}>Agenda</a>
+      <a href="/leitura/" {{ if eq .RelPermalink "/leitura/" }}aria-current="page"{{ end }}>Leitura</a>
+      <a href="/pesquisa/" {{ if eq .RelPermalink "/pesquisa/" }}aria-current="page"{{ end }}>Pesquisa</a>
+      <a href="/curriculo/" {{ if eq .RelPermalink "/curriculo/" }}aria-current="page"{{ end }}>Currículo</a>
+      <a href="/ambiente/" {{ if eq .RelPermalink "/ambiente/" }}aria-current="page"{{ end }}>Meu ambiente</a>
+      <a href="/software/" {{ if eq .RelPermalink "/software/" }}aria-current="page"{{ end }}>Software</a>
+      <a href="/hardware/" {{ if eq .RelPermalink "/hardware/" }}aria-current="page"{{ end }}>Hardware</a>
+      <a href="/websites/" {{ if eq .RelPermalink "/websites/" }}aria-current="page"{{ end }}>Websites</a>
+    </nav>
+    {{ end }}
+  </header>
+  <div class="content">
+    {{ block "main" . }}{{ end }}
+  </div>
+</main>
+<footer>
+  <span>© {{ now.Year }} Sivaldo Davi</span>
+  <span class="footer-links">
+    <button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro">Tema</button>
+    · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Topo</a>
+    · <a href="/index.xml">RSS</a>
+    · <a href="https://github.com/sivaldodavi" target="_blank" rel="noopener">GitHub</a>
+    · <a href="https://git.sivaldodavi.com.br" target="_blank" rel="noopener">Git</a>
+  </span>
+</footer>
+<script>
+function updateThemeLabel() {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  btn.textContent = isLight ? 'Modo escuro' : 'Modo claro';
+}
+function toggleTheme() {
+  var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  var next = current === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+  updateThemeLabel();
+}
+updateThemeLabel();
+var activeNavLink = document.querySelector('.side-nav a[aria-current="page"]');
+if (activeNavLink && window.matchMedia('(max-width: 820px)').matches) {
+  activeNavLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+</script>
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

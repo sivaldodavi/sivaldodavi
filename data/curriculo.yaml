@@ -1,0 +1,57 @@
+formacao:
+  - titulo: "Graduação em Direito"
+    detalhe: "Faculdade Supremo Redentor (FACSUR) · 2026–presente"
+  - titulo: "Ensino médio e técnico em Agronegócio"
+    detalhe: "Fundação Bradesco, Unidade Pinheiro · 2022–2024"
+
+lideranca:
+  - titulo: "Presidente da UMP de Pinheiro"
+    detalhe: "União de Mocidade Presbiteriana · Pinheiro, MA"
+  - titulo: "Segundo-Secretário da Federação da UMP do Centro-Oeste do Maranhão"
+    detalhe: "Federação de Mocidade Presbiteriana · Centro-Oeste do Maranhão"
+
+producao:
+  - titulo: "Humanização no fim da vida: o conflito entre o direito à vida e a autonomia da vontade à luz da dignidade humana"
+    tipo: "Comunicação oral · Direito"
+    autores: "Ítalo Gustavo Pinheiro Diniz; Sivaldo Davi Pereira"
+    orientacao: "Kariny Lopes Fonseca"
+    evento: "IV Simpósio Multidisciplinar da FACSUR · 3 dez. 2026"
+    documento: "/certificados/iv-simposio-facsur-aprovados.pdf"
+
+cursos:
+  - titulo: "LIBRAS · nível intermediário"
+    detalhe: "Fundação Bradesco · Formação Inicial Continuada (FIC)"
+  - titulo: "Inglês · nível básico"
+    detalhe: "NewCenter Cursos"
+  - titulo: "Informática básica"
+    detalhe: "NewCenter Cursos"
+  - titulo: "Pacote Office"
+    detalhe: "NewCenter Cursos"
+  - titulo: "Minicurso · A propaganda eleitoral e as novas regras para as eleições 2026"
+    detalhe: "Ordem dos Advogados do Brasil, Seccional do Maranhão · Escola Superior da Advocacia · 19 ago. 2026"
+    certificado: "/certificados/propaganda-eleitoral-2026-oab-ma.pdf"
+
+eventos:
+  - titulo: "IV Simpósio Multidisciplinar da FACSUR"
+    detalhe: "Faculdade Supremo Redentor · 3–4 dez. 2026 · Apresentação em 3 dez. 2026"
+    certificado: "/certificados/iv-simposio-facsur-aprovados.pdf"
+  - titulo: "V Jornada Jurídica da FACSUR"
+    detalhe: "Faculdade Supremo Redentor · 27–28 ago. 2026 · 30 horas"
+    certificado: "/certificados/v-jornada-juridica-facsur.pdf"
+  - titulo: "2º Fórum de Políticas Penais da Baixada Maranhense"
+    detalhe: "Pinheiro, MA · 10 set. 2026 · 10 horas"
+    certificado: "/certificados/2-forum-politicas-penais-baixada-maranhense.pdf"
+
+projetos:
+  - titulo: "Tecno Civismo"
+    detalhe: "Iniciativa de tecnologia cívica de Pinheiro, MA"
+    url: "https://tecnocivismo.com.br/"
+  - titulo: "EdilApp"
+    detalhe: "Acompanha e explica informações públicas municipais"
+    url: "https://edil.app.br/"
+  - titulo: "Assistente Acadêmico"
+    detalhe: "Apoio ao planejamento e escrita de trabalhos acadêmicos"
+    url: "https://trab.sivaldodavi.com.br/"
+
+habilitacoes:
+  - "CNH categoria AB · Exerce Atividade Remunerada (EAR)"
