@@ -5,6 +5,8 @@ import hashlib
 import html
 import json
 import re
+import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -17,16 +19,62 @@ FEEDS_FILE = ROOT / "scripts" / "substacks.json"
 OUT_DIR = ROOT / "content" / "artigos"
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
 
+BROWSER_UA = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+)
+RSS_HEADERS = {
+    "User-Agent": BROWSER_UA,
+    "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+}
+
 
 def load_feeds():
     with open(FEEDS_FILE, encoding="utf-8") as f:
         return json.load(f)
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "sivaldodavi-site/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+def http_get(url, headers, timeout=30):
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+def fetch_direct(url):
+    """Busca o feed direto na Substack. Pode retornar 403 em IPs de datacenter."""
+    last = None
+    for attempt in range(2):
+        try:
+            return http_get(url, RSS_HEADERS)
+        except Exception as e:
+            last = e
+            if attempt == 0:
+                time.sleep(2)
+    raise last
+
+
+def fetch_jina(url):
+    """Busca o feed pelo leitor r.jina.ai (sem chave)."""
+    data = http_get(
+        "https://r.jina.ai/" + url,
+        {"User-Agent": "sivaldodavi-site/1.0", "X-Return-Format": "text"},
+        timeout=60,
+    )
+    head = data[:2000].lstrip()
+    if b"<rss" not in head and b"<feed" not in head:
+        raise ValueError("Jina não retornou RSS")
+    return data
+
+
+def fetch_rss2json(url):
+    """Busca o feed pela API pública rss2json.com (sem chave)."""
+    query = urllib.parse.urlencode({"rss_url": url})
+    return http_get(
+        "https://api.rss2json.com/v1/api.json?" + query,
+        {"User-Agent": BROWSER_UA},
+        timeout=60,
+    )
 
 
 def strip_tags(s):
@@ -43,11 +91,9 @@ def slugify(text):
     return text or "post"
 
 
-def make_slug(item, fallback_title):
-    guid = (item.findtext("guid") or "").strip()
-    link = (item.findtext("link") or "").strip()
+def slug_from(guid, link, fallback_title):
     for candidate in (guid, link):
-        path = urlparse(candidate).path
+        path = urlparse(candidate or "").path
         seg = unquote(path.rstrip("/").split("/")[-1])
         if seg and seg != "p":
             s = slugify(seg)
@@ -66,29 +112,40 @@ def parse_date(s):
     if not s:
         return None
     try:
-        return parsedate_to_datetime(s.strip())
+        dt = parsedate_to_datetime(s.strip())
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
     except Exception:
         try:
-            return datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+            dt = datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt
         except Exception:
             return None
 
 
-def excerpt_from(item):
-    desc = strip_tags(item.findtext("description") or "")
-    if desc:
-        base = desc
-    else:
-        base = strip_tags(item.findtext(f"{CONTENT_NS}encoded") or "")
-    if not base:
-        return ""
+def make_excerpt(base):
     if len(base) <= 180:
         return base
     return base[:180].rstrip() + "…"
 
 
-def process_feed(feed):
-    data = fetch(feed["feed"])
+def make_post(brand, title, link, guid, dt, excerpt):
+    date_str = dt.isoformat() if dt else datetime.now(timezone.utc).isoformat()
+    return {
+        "title": title,
+        "link": link,
+        "guid": guid,
+        "date": date_str,
+        "excerpt": excerpt,
+        "slug": slug_from(guid, link, title),
+        "brand": brand,
+    }
+
+
+def parse_feed_xml(data, brand):
     root = ET.fromstring(data)
     channel = root.find("channel")
     items = channel.findall("item") if channel is not None else root.findall(".//item")
@@ -98,17 +155,49 @@ def process_feed(feed):
         link = (it.findtext("link") or "").strip()
         guid = (it.findtext("guid") or link).strip()
         dt = parse_date(it.findtext("pubDate"))
-        date_str = dt.isoformat() if dt else datetime.now(timezone.utc).isoformat()
-        results.append({
-            "title": title,
-            "link": link,
-            "guid": guid,
-            "date": date_str,
-            "excerpt": excerpt_from(it),
-            "slug": make_slug(it, title),
-            "brand": feed["slug"],
-        })
+        base = strip_tags(it.findtext("description") or "")
+        if not base:
+            base = strip_tags(it.findtext(f"{CONTENT_NS}encoded") or "")
+        results.append(make_post(brand, title, link, guid, dt, make_excerpt(base)))
     return results
+
+
+def parse_feed_rss2json(data, brand):
+    payload = json.loads(data)
+    if payload.get("status") != "ok":
+        raise ValueError(f"rss2json status={payload.get('status')}")
+    results = []
+    for it in payload.get("items") or []:
+        title = (it.get("title") or "").strip()
+        link = (it.get("link") or "").strip()
+        guid = (it.get("guid") or link).strip()
+        dt = parse_date(it.get("pubDate"))
+        base = strip_tags(it.get("description") or "")
+        results.append(make_post(brand, title, link, guid, dt, make_excerpt(base)))
+    return results
+
+
+def process_feed(feed):
+    url = feed["feed"]
+    brand = feed["slug"]
+    routes = [
+        ("direto", lambda: parse_feed_xml(fetch_direct(url), brand)),
+        ("jina", lambda: parse_feed_xml(fetch_jina(url), brand)),
+        ("rss2json", lambda: parse_feed_rss2json(fetch_rss2json(url), brand)),
+    ]
+    errors = []
+    for name, route in routes:
+        try:
+            posts = route()
+        except Exception as e:
+            errors.append(f"{name}: {e}")
+            continue
+        if posts:
+            if name != "direto":
+                print(f"  (via {name})")
+            return posts
+        errors.append(f"{name}: resposta sem posts")
+    raise RuntimeError(" | ".join(errors))
 
 
 def unique_path(slug, guid):
@@ -190,10 +279,16 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     feeds = load_feeds()
     written = 0
+    failed = 0
     all_posts = []
     for feed in feeds:
         print(f"Processando {feed['feed']} ...")
-        posts = process_feed(feed)
+        try:
+            posts = process_feed(feed)
+        except Exception as e:
+            failed += 1
+            print(f"::warning::Feed {feed['feed']} falhou em todas as rotas: {e}")
+            continue
         all_posts.extend(posts)
         for p in posts:
             if write_post(p):
@@ -201,7 +296,8 @@ def main():
                 print(f"  + {p['brand']}: {p['title']}")
     if update_readme(all_posts):
         print("  + README.md atualizado com os últimos textos.")
-    print(f"Concluído. {written} arquivo(s) novo(s)/atualizado(s).")
+    suffix = f" ({failed} feed(s) com falha)" if failed else ""
+    print(f"Concluído{suffix}. {written} arquivo(s) novo(s)/atualizado(s).")
 
 
 if __name__ == "__main__":
